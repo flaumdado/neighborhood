@@ -5,6 +5,7 @@ import { Menu, X } from 'lucide-react'
 import { useState } from 'react'
 import { GlowButton } from '@/components/kit/glow-button'
 import { cn } from '@/lib/utils'
+import { X_URL, XIcon } from '@/lib/socials'
 
 const links = [
   { label: 'Archive', href: '#archive' },
@@ -55,8 +56,9 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <div className="hidden sm:block">
-            <GlowButton href="#archive" className="px-4 py-2 text-xs">
-              Enter
+            <GlowButton href={X_URL} external className="px-4 py-2 text-xs">
+              <XIcon className="size-3.5" />
+              Follow
             </GlowButton>
           </div>
           <button
@@ -91,8 +93,9 @@ export function Navbar() {
                 </a>
               ))}
               <div className="mt-2">
-                <GlowButton href="#archive" className="w-full">
-                  Enter
+                <GlowButton href={X_URL} external className="w-full">
+                  <XIcon className="size-4" />
+                  Follow on X
                 </GlowButton>
               </div>
             </div>

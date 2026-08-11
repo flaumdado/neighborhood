@@ -104,7 +104,7 @@ export const timeline = [
 export const features = [
   {
     title: 'Hashed relics',
-    body: 'Every meme gets a content hash on-chain so the receipt outlives any host, feed, or “deleted” button.',
+    body: 'At launch, every meme gets a content hash on-chain so the receipt can outlive any host, feed, or “deleted” button.',
     tag: 'On-chain receipt',
   },
   {

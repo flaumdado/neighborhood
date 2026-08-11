@@ -11,6 +11,7 @@ type GlowButtonProps = {
   variant?: 'primary' | 'ghost'
   className?: string
   'aria-label'?: string
+  external?: boolean
 }
 
 export function GlowButton({
@@ -19,6 +20,7 @@ export function GlowButton({
   onClick,
   variant = 'primary',
   className,
+  external = false,
   ...rest
 }: GlowButtonProps) {
   const base =
@@ -42,8 +44,14 @@ export function GlowButton({
   )
 
   if (href) {
+    const isExternal = external || /^https?:\/\//.test(href)
     return (
-      <a href={href} onClick={onClick} {...rest}>
+      <a
+        href={href}
+        onClick={onClick}
+        {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        {...rest}
+      >
         {content}
       </a>
     )

@@ -23,10 +23,14 @@ const spaceMono = Space_Mono({
   display: 'swap',
 })
 
+const siteTitle = 'Neighborhood — The Family of Memes'
+const siteDescription =
+  'The family of memes that never forgets. Preview archive coming to Robinhood Chain — relics, Ronte checks, and $NBR utility at launch. Supply TBA.'
+
 export const metadata: Metadata = {
-  title: 'Neighborhood — The Family of Memes',
-  description:
-    'The family of memes that never forgets. On-chain archive coming to Robinhood Chain — relics, Ronte checks, and $NBR utility at launch.',
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+  title: siteTitle,
+  description: siteDescription,
   keywords: [
     'Neighborhood',
     'NBR',
@@ -39,10 +43,24 @@ export const metadata: Metadata = {
     'EVM',
   ],
   openGraph: {
-    title: 'Neighborhood — The Family of Memes',
-    description:
-      'Coming to Robinhood Chain. Meme relics, Ronte provenance, and $NBR — supply TBA at launch.',
+    title: siteTitle,
+    description: siteDescription,
     type: 'website',
+    siteName: 'Neighborhood',
+    images: [
+      {
+        url: '/og.png',
+        width: 1200,
+        height: 675,
+        alt: 'Neighborhood — the family of memes that never forgets',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: siteTitle,
+    description: siteDescription,
+    images: ['/og.png'],
   },
   icons: {
     icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],

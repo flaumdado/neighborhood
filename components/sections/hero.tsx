@@ -6,6 +6,7 @@ import { useRef } from 'react'
 import { GlowButton } from '@/components/kit/glow-button'
 import { MemeNFTCard } from '@/components/meme-nft-card'
 import { memes } from '@/lib/data'
+import { X_URL, XIcon } from '@/lib/socials'
 
 const floating = [
   { meme: memes[0], className: 'left-[1%] top-[12%] w-40 sm:w-48 -rotate-6', delay: 0.2, drift: [-14, 14] },
@@ -104,9 +105,9 @@ export function Hero() {
           transition={{ delay: 0.45, duration: 0.6 }}
           className="mt-7 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
         >
-          Internet culture, hashed and housed. Preview the archive now — live mints, Ronte checks,
-          and <span className="font-mono font-bold text-lime">$NBR</span> utility drop with the
-          launch. Numbers TBA. Vibes permanent.
+          Internet culture, hashed and housed. Preview the archive now — mints, Ronte checks, and{' '}
+          <span className="font-mono font-bold text-lime">$NBR</span> utility drop with the launch.
+          Numbers TBA. Vibes permanent.
         </motion.p>
 
         <motion.div
@@ -115,12 +116,13 @@ export function Hero() {
           transition={{ delay: 0.6, duration: 0.6 }}
           className="mt-9 flex flex-col items-center gap-4 sm:flex-row"
         >
-          <GlowButton href="#archive">
+          <GlowButton href={X_URL} external>
+            <XIcon className="size-4" />
+            Follow on X
+          </GlowButton>
+          <GlowButton href="#archive" variant="ghost">
             Loot the Archive
             <ArrowUpRight className="size-4" />
-          </GlowButton>
-          <GlowButton href="#tokenomics" variant="ghost">
-            What $NBR does
           </GlowButton>
         </motion.div>
 

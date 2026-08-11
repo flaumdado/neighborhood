@@ -3,16 +3,7 @@
 import { motion } from 'motion/react'
 import { ArrowUpRight } from 'lucide-react'
 import { GlowButton } from '@/components/kit/glow-button'
-
-const X_URL = 'https://x.com/neighborhood_cd'
-
-function XIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden fill="currentColor">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.227-8.66L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z" />
-    </svg>
-  )
-}
+import { X_URL, X_HANDLE, XIcon } from '@/lib/socials'
 
 const footerLinks = {
   Protocol: [
@@ -50,16 +41,17 @@ export function CtaFooter() {
               <span className="text-lime">hood</span>
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-pretty text-muted-foreground">
-              Preview the archive today. $NBR, staking, and live mints land with Robinhood Chain —
-              supply TBA. Bring snacks.
+              Join the family on X for launch drops. Preview the archive here — $NBR and mints land
+              with Robinhood Chain. Supply TBA.
             </p>
             <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <GlowButton href="#archive">
+              <GlowButton href={X_URL} external>
+                <XIcon className="size-4" />
+                Follow {X_HANDLE}
+              </GlowButton>
+              <GlowButton href="#archive" variant="ghost">
                 Browse the Archive
                 <ArrowUpRight className="size-4" />
-              </GlowButton>
-              <GlowButton href="#tokenomics" variant="ghost">
-                What $NBR does
               </GlowButton>
             </div>
           </div>
@@ -111,6 +103,7 @@ export function CtaFooter() {
           <p className="font-mono text-xs leading-relaxed text-muted-foreground/80">
             $NBR is planned as utility for Neighborhood on Robinhood Chain. Not financial advice. No
             supply, allocation, or APR here. Assets can go to zero. Memes are for culture. DYOR.
+            Neighborhood is not affiliated with Robinhood Markets, Inc.
           </p>
           <p className="mt-4 font-mono text-xs text-muted-foreground/50">
             © {new Date().getFullYear()} Neighborhood. Preview site — not a live dApp.
