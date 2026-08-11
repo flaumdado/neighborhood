@@ -2,10 +2,9 @@
 
 import { motion } from 'motion/react'
 import { Lock, Vote, Gift } from 'lucide-react'
-import { AnimatedCounter } from '@/components/kit/animated-counter'
 import { GlassCard } from '@/components/kit/glass-card'
 import { SectionWrapper, staggerContainer, staggerItem } from '@/components/kit/section-wrapper'
-import { tokenomics } from '@/lib/data'
+import { tokenUtility } from '@/lib/data'
 
 const icons = [Lock, Vote, Gift]
 
@@ -13,9 +12,9 @@ export function Tokenomics() {
   return (
     <SectionWrapper
       id="tokenomics"
-      eyebrow="$NBR token"
-      title={<>Stake. Vote. Reward.</>}
-      subtitle="$NBR is the currency of the neighborhood — aligning collectors, creators and curators around one immutable archive."
+      eyebrow="$NBR · Robinhood Chain"
+      title={<>Utility first. Numbers later.</>}
+      subtitle="Supply, allocation, and rewards publish with the $NBR launch. Until then — only what the token is for."
     >
       <motion.div
         variants={staggerContainer}
@@ -24,7 +23,7 @@ export function Tokenomics() {
         viewport={{ once: true, margin: '-80px' }}
         className="grid gap-5 md:grid-cols-3"
       >
-        {tokenomics.map((item, i) => {
+        {tokenUtility.map((item, i) => {
           const Icon = icons[i]
           return (
             <motion.div key={item.title} variants={staggerItem}>
@@ -38,19 +37,15 @@ export function Tokenomics() {
                 <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">
                   {item.body}
                 </p>
-                <div className="mt-6 border-t border-white/10 pt-4">
-                  <AnimatedCounter
-                    value={item.stat}
-                    decimals={item.stat % 1 !== 0 ? 1 : 0}
-                    suffix={item.statSuffix}
-                    className="font-mono text-3xl font-semibold text-lime text-glow"
-                  />
-                </div>
               </GlassCard>
             </motion.div>
           )
         })}
       </motion.div>
+      <p className="mx-auto mt-8 max-w-2xl text-center font-mono text-xs leading-relaxed text-muted-foreground/80">
+        No circulating supply, APR, or allocation is published here. Do your own research when numbers
+        drop.
+      </p>
     </SectionWrapper>
   )
 }

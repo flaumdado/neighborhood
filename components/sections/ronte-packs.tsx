@@ -24,9 +24,9 @@ export function RontePacks() {
   return (
     <SectionWrapper
       id="ronte"
-      eyebrow="Ronte packs"
+      eyebrow="Ronte packs · preview"
       title={<>Meet the neighbors</>}
-      subtitle="Rip a Ronte pack and pull three random neighbors from the archive. Every pull is provably fair and minted on-chain."
+      subtitle="Try the pack rip UI. On-chain minting and fairness proofs ship with the launch — this preview is local and free."
     >
       <div className="mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-2">
         <div className="relative flex justify-center">
@@ -75,14 +75,13 @@ export function RontePacks() {
         </div>
 
         <div>
-          <h3 className="text-2xl font-semibold">Random. Rare. On-chain.</h3>
+          <h3 className="text-2xl font-semibold">Random. Rare. Coming on-chain.</h3>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            Every Ronte pack draws from the full family tree. Pull a Genesis relic and you instantly
-            join its meme house — earning a share of all future staking rewards routed to that
-            lineage.
+            Ronte packs will draw from the family tree on Robinhood Chain. Pull a Genesis relic and
+            join its meme house — staking and rewards details publish with $NBR.
           </p>
           <ul className="mt-6 space-y-3 font-mono text-sm">
-            {['Provably fair VRF draws', 'Instant on-chain mint', 'Genesis odds: 1 in 40'].map(
+            {['UI preview only — no mint yet', 'Fair draws planned at launch', 'Genesis relics stay the rarest tier'].map(
               (line) => (
                 <li key={line} className="flex items-center gap-3 text-muted-foreground">
                   <span className="size-1.5 rounded-full bg-lime shadow-[0_0_8px_rgba(184,255,0,0.8)]" />

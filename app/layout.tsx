@@ -16,28 +16,30 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Neighborhood — On-chain Crypto Meme Archive',
+  title: 'Neighborhood — On-chain Meme Archive',
   description:
-    'The family of memes that never forgets. Hashed, front-ronte NFTs of the greatest crypto memes, secured forever on-chain. Stake $NBR, govern the archive, and collect the culture.',
+    'The family of memes that never forgets. A crypto meme archive coming to Robinhood Chain — hashed relics, Ronte provenance, and $NBR utility at launch.',
   keywords: [
     'Neighborhood',
     'NBR',
+    'Robinhood Chain',
     'crypto meme archive',
     'meme NFT',
     'on-chain memes',
     'memecoin',
     'DAO',
-    'Solana',
-    'Ethereum',
-    'meme staking',
+    'EVM',
   ],
   openGraph: {
-    title: 'Neighborhood — On-chain Crypto Meme Archive',
+    title: 'Neighborhood — On-chain Meme Archive',
     description:
-      'The family of memes that never forgets. Hashed meme NFTs, $NBR staking, DAO governance and the family tree of internet culture.',
+      'Coming to Robinhood Chain. Hashed meme relics, Ronte provenance, and $NBR — supply and allocation TBA at launch.',
     type: 'website',
   },
-  generator: 'v0.app',
+  icons: {
+    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+    apple: [{ url: '/apple-icon.png' }],
+  },
 }
 
 export const viewport: Viewport = {

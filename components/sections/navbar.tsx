@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/
 import { Menu, X } from 'lucide-react'
 import { useState } from 'react'
 import { GlowButton } from '@/components/kit/glow-button'
+import { LogoMark } from '@/components/kit/logo'
 import { cn } from '@/lib/utils'
 
 const links = [
@@ -38,11 +39,7 @@ export function Navbar() {
         )}
       >
         <a href="#top" className="flex items-center gap-2.5" aria-label="Neighborhood home">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-[0_0_20px_-2px_rgba(184,255,0,0.7)]">
-            <span aria-hidden className="text-base font-black leading-none">
-              N
-            </span>
-          </span>
+          <LogoMark />
           <span className="text-base font-semibold tracking-tight">Neighborhood</span>
         </a>
 
@@ -60,8 +57,8 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <div className="hidden sm:block">
-            <GlowButton href="#top" className="px-5 py-2.5">
-              Connect Wallet
+            <GlowButton href="#archive" className="px-5 py-2.5">
+              Explore
             </GlowButton>
           </div>
           <button
@@ -96,8 +93,8 @@ export function Navbar() {
                 </a>
               ))}
               <div className="mt-2">
-                <GlowButton href="#top" className="w-full">
-                  Connect Wallet
+                <GlowButton href="#archive" className="w-full">
+                  Explore
                 </GlowButton>
               </div>
             </div>

@@ -33,7 +33,6 @@ export function Hero() {
       <div className="pointer-events-none absolute inset-0 grid-bg mask-fade-b opacity-60" />
       <div className="pointer-events-none absolute left-1/2 top-0 -z-0 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-lime/20 blur-[140px]" />
 
-      {/* floating meme cards */}
       <motion.div style={{ opacity }} className="pointer-events-none absolute inset-0 hidden lg:block">
         {floating.map(({ meme, className, delay, drift }, i) => (
           <motion.div
@@ -75,7 +74,7 @@ export function Hero() {
           className="mb-6 inline-flex items-center gap-2 rounded-full border border-lime/30 bg-lime/10 px-4 py-1.5 font-mono text-xs uppercase tracking-[0.2em] text-lime"
         >
           <ShieldCheck className="size-3.5" />
-          On-chain meme archive
+          Coming to Robinhood Chain
         </motion.span>
 
         <motion.h1
@@ -98,9 +97,9 @@ export function Hero() {
           transition={{ delay: 0.5, duration: 0.7 }}
           className="mt-7 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
         >
-          Neighborhood hashes the greatest crypto memes into front-ronte NFTs, secured forever
-          on-chain. Stake <span className="font-mono text-foreground">$NBR</span>, govern the
-          archive, and collect the culture that built Web3.
+          Neighborhood is an on-chain archive of crypto culture — hashed relics, Ronte provenance,
+          and <span className="font-mono text-foreground">$NBR</span> utility at launch. Browse the
+          preview. Numbers drop when the token does.
         </motion.p>
 
         <motion.div
@@ -114,7 +113,7 @@ export function Hero() {
             <ArrowUpRight className="size-4" />
           </GlowButton>
           <GlowButton href="#tokenomics" variant="ghost">
-            Stake $NBR
+            About $NBR
           </GlowButton>
         </motion.div>
 
@@ -125,13 +124,13 @@ export function Hero() {
           className="mt-14 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 font-mono text-xs text-muted-foreground"
         >
           <span>
-            <span className="text-foreground">12,480</span> memes archived
+            Chain <span className="text-foreground">Robinhood</span>
           </span>
           <span>
-            <span className="text-foreground">$48.2M</span> $NBR staked
+            Archive <span className="text-foreground">preview</span>
           </span>
           <span>
-            <span className="text-foreground">31,904</span> neighbors
+            $NBR <span className="text-foreground">TBA</span>
           </span>
         </motion.div>
       </motion.div>

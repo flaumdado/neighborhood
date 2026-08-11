@@ -10,9 +10,9 @@ export function Dao() {
   return (
     <SectionWrapper
       id="dao"
-      eyebrow="Governance"
+      eyebrow="Governance · preview"
       title={<>The DAO decides what stays</>}
-      subtitle="No admin, no gatekeepers. $NBR holders vote on which memes join the archive and how the treasury grows."
+      subtitle="Example proposals — not live votes. When $NBR launches on Robinhood Chain, holders will steer what joins the archive."
     >
       <motion.div
         variants={staggerContainer}
@@ -32,7 +32,7 @@ export function Dao() {
                 <div className="flex items-center gap-4">
                   <span
                     className={`rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider ${
-                      p.status === 'Live'
+                      p.status === 'Preview'
                         ? 'border-lime/40 bg-lime/10 text-lime'
                         : 'border-white/15 bg-white/5 text-muted-foreground'
                     }`}
@@ -62,8 +62,8 @@ export function Dao() {
       </motion.div>
 
       <div className="mt-10 flex justify-center">
-        <GlowButton href="#dao" variant="ghost">
-          View all proposals
+        <GlowButton href="#tokenomics" variant="ghost">
+          About $NBR governance
         </GlowButton>
       </div>
     </SectionWrapper>

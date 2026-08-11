@@ -77,76 +77,71 @@ export const timeline = [
   {
     year: '2011',
     title: 'The First Neighbors',
-    body: 'Nyan Cat and the earliest relics are minted as Genesis blocks — the root of the family tree.',
+    body: 'Nyan Cat and the earliest relics mark the root of the family tree — culture before the chain.',
   },
   {
     year: '2013',
     title: 'Doge Enters the Block',
-    body: 'Such wow. The Genesis Doge is hashed on-chain, kicking off the memecoin era of the archive.',
+    body: 'Such wow. Doge kicks off the memecoin era that the archive is built to remember.',
   },
   {
     year: '2017',
     title: 'The Great Fork',
-    body: 'Chad, Wojak and the reaction-meme dynasty branch off, each verified against its ancestor.',
+    body: 'Chad, Wojak and the reaction-meme dynasty branch off — each house with its own bloodline.',
   },
   {
     year: '2021',
     title: 'GM Renaissance',
-    body: 'On-chain culture explodes. The DAO forms and $NBR launches to govern the archive.',
+    body: 'On-chain culture explodes. The idea of a shared meme archive starts to take shape.',
   },
   {
-    year: '2024',
-    title: 'The Ronte Protocol',
-    body: 'Front-ronte verification goes live — every meme provably traced to its original creator.',
+    year: '2026',
+    title: 'Neighborhood on Robinhood Chain',
+    body: 'Landing the archive on Robinhood Chain — an EVM L2 — with $NBR as the neighborhood currency at launch.',
   },
 ]
 
 export const features = [
   {
-    title: 'Hashed Storage',
-    body: 'Every meme is content-addressed and hashed on-chain. Immutable, permanent, and impossible to forge.',
-    tag: 'IPFS + on-chain',
+    title: 'Hashed relics',
+    body: 'Each meme in the archive is content-addressed and recorded on-chain so the record can outlive any single host.',
+    tag: 'On-chain record',
   },
   {
-    title: 'Originality Verification',
-    body: 'Our front-ronte engine traces each meme to its true origin, so provenance is never in dispute.',
-    tag: 'Ronte Protocol',
+    title: 'Ronte provenance',
+    body: 'Ronte is our label for originality checks — tracing a meme back to its earliest known source before it joins the neighborhood.',
+    tag: 'Provenance',
   },
   {
-    title: '$NBR Staking',
-    body: 'Stake $NBR against meme houses to earn rewards and boost their rank in the neighborhood.',
-    tag: 'Yield',
+    title: '$NBR utility',
+    body: 'At launch, $NBR is meant to align collectors and curators: stake against meme houses, vote on the archive, reward creators.',
+    tag: 'Token',
   },
   {
     title: 'The Family Tree',
-    body: 'Explore how every meme descends from its ancestors in a living, on-chain genealogy.',
+    body: 'Explore how every meme descends from its ancestors in a living genealogy of internet culture.',
     tag: 'Genealogy',
   },
 ]
 
-export const tokenomics = [
+/** Qualitative utility only — no supply, APR, or allocation until launch. */
+export const tokenUtility = [
   {
     title: 'Stake',
-    body: 'Lock $NBR to secure the archive and earn a share of minting and marketplace fees.',
-    stat: 18.4,
-    statSuffix: '% APR',
+    body: 'Lock $NBR against meme houses to signal belief and rank the skyline. Exact rewards publish at launch.',
   },
   {
     title: 'Vote',
-    body: 'Every token is a ballot. Decide which memes get archived and how the treasury is spent.',
-    stat: 100,
-    statSuffix: '% on-chain',
+    body: 'Holders help decide which memes get archived and how the treasury is steered — governance, not a prospectus.',
   },
   {
     title: 'Reward',
-    body: 'Original meme creators earn perpetual royalties every time their relic changes hands.',
-    stat: 5,
-    statSuffix: '% royalties',
+    body: 'Original creators are meant to earn when their relics circulate. Rates and split TBD with the token launch.',
   },
 ]
 
 export const proposals = [
-  { id: 'NBR-042', title: 'Archive the "This is Fine" dog as a Genesis relic', for: 82, status: 'Live' },
-  { id: 'NBR-041', title: 'Increase staking rewards for pre-2015 memes', for: 67, status: 'Live' },
-  { id: 'NBR-039', title: 'Fund the Ronte v2 verification upgrade', for: 94, status: 'Passed' },
+  { id: 'NBR-042', title: 'Archive the "This is Fine" dog as a Genesis relic', for: 82, status: 'Preview' },
+  { id: 'NBR-041', title: 'Prioritize pre-2015 memes in the first curation wave', for: 67, status: 'Preview' },
+  { id: 'NBR-039', title: 'Ship Ronte provenance checks with the first mint wave', for: 94, status: 'Preview' },
 ]

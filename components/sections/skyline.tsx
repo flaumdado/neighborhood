@@ -4,14 +4,14 @@ import { motion } from 'motion/react'
 import { SectionWrapper } from '@/components/kit/section-wrapper'
 
 const houses = [
-  { name: 'DOGE', height: 62, stake: '9.2M', windows: 6 },
-  { name: 'PEPE', height: 88, stake: '14.1M', windows: 9 },
-  { name: 'NYAN', height: 48, stake: '5.8M', windows: 4 },
-  { name: 'CHAD', height: 100, stake: '18.4M', windows: 11 },
-  { name: 'WOJK', height: 54, stake: '6.9M', windows: 5 },
-  { name: 'GM', height: 74, stake: '11.3M', windows: 8 },
-  { name: 'STONK', height: 40, stake: '4.1M', windows: 3 },
-  { name: 'WAGMI', height: 68, stake: '10.0M', windows: 7 },
+  { name: 'DOGE', height: 62, windows: 6 },
+  { name: 'PEPE', height: 88, windows: 9 },
+  { name: 'NYAN', height: 48, windows: 4 },
+  { name: 'CHAD', height: 100, windows: 11 },
+  { name: 'WOJK', height: 54, windows: 5 },
+  { name: 'GM', height: 74, windows: 8 },
+  { name: 'STONK', height: 40, windows: 3 },
+  { name: 'WAGMI', height: 68, windows: 7 },
 ]
 
 export function Skyline() {
@@ -20,7 +20,7 @@ export function Skyline() {
       id="skyline"
       eyebrow="The neighborhood"
       title={<>A skyline built from staked memes</>}
-      subtitle="Every meme house rises with the $NBR staked against it. The more the neighborhood believes, the taller it grows."
+      subtitle="Concept preview: meme houses will rise with $NBR staked against them after launch. Heights here are illustrative only."
     >
       <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-transparent p-6 pt-16 sm:p-10 sm:pt-20">
         <div className="pointer-events-none absolute inset-0 grid-bg opacity-40" />
@@ -52,7 +52,7 @@ export function Skyline() {
               {/* label */}
               <div className="pointer-events-none absolute -top-14 flex flex-col items-center opacity-0 transition-opacity group-hover:opacity-100">
                 <span className="rounded-md border border-lime/30 bg-black/80 px-2 py-1 font-mono text-[10px] text-lime backdrop-blur">
-                  {house.stake} $NBR
+                  Stake TBA
                 </span>
               </div>
               <span className="absolute -bottom-7 font-mono text-[10px] uppercase tracking-wider text-muted-foreground group-hover:text-lime">

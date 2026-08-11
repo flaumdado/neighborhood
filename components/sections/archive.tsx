@@ -11,7 +11,7 @@ export function Archive() {
       id="archive"
       eyebrow="The archive"
       title={<>Relics of the neighborhood</>}
-      subtitle="Each card is a hashed, front-ronte NFT — one-of-one proof that a meme happened, and who made it first."
+      subtitle="Preview relics for the archive — each card stands for a hashed, Ronte-checked meme. Live mints land with the Robinhood Chain launch."
     >
       <motion.div
         variants={staggerContainer}
