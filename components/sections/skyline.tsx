@@ -4,29 +4,28 @@ import { motion } from 'motion/react'
 import { SectionWrapper } from '@/components/kit/section-wrapper'
 
 const houses = [
-  { name: 'DOGE', height: 62, windows: 6 },
-  { name: 'PEPE', height: 88, windows: 9 },
-  { name: 'NYAN', height: 48, windows: 4 },
-  { name: 'CHAD', height: 100, windows: 11 },
-  { name: 'WOJK', height: 54, windows: 5 },
-  { name: 'GM', height: 74, windows: 8 },
-  { name: 'STONK', height: 40, windows: 3 },
-  { name: 'WAGMI', height: 68, windows: 7 },
+  { name: 'DOGE', height: 62, windows: 6, accent: 'bg-lime' },
+  { name: 'PEPE', height: 88, windows: 9, accent: 'bg-hot' },
+  { name: 'NYAN', height: 48, windows: 4, accent: 'bg-cyan' },
+  { name: 'CHAD', height: 100, windows: 11, accent: 'bg-lime' },
+  { name: 'WOJK', height: 54, windows: 5, accent: 'bg-hot' },
+  { name: 'GM', height: 74, windows: 8, accent: 'bg-cyan' },
+  { name: 'STONK', height: 40, windows: 3, accent: 'bg-lime' },
+  { name: 'WAGMI', height: 68, windows: 7, accent: 'bg-hot' },
 ]
 
 export function Skyline() {
   return (
     <SectionWrapper
       id="skyline"
-      eyebrow="The neighborhood"
-      title={<>A skyline built from staked memes</>}
-      subtitle="Concept preview: meme houses will rise with $NBR staked against them after launch. Heights here are illustrative only."
+      eyebrow="skyline · concept"
+      title={<>Houses rise with belief</>}
+      subtitle="Illustrative only. After launch, meme houses grow with $NBR staked on them — taller = louder neighbors."
     >
-      <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-transparent p-6 pt-16 sm:p-10 sm:pt-20">
-        <div className="pointer-events-none absolute inset-0 grid-bg opacity-40" />
-        <div className="pointer-events-none absolute bottom-0 left-1/2 h-40 w-2/3 -translate-x-1/2 rounded-full bg-lime/15 blur-[80px]" />
+      <div className="relative overflow-hidden border-[3px] border-foreground bg-card p-6 pt-16 shadow-[8px_8px_0_0_#39e0ff] sm:p-10 sm:pt-20">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-2 rainbow-strip animate-rainbow" />
 
-        <div className="relative flex h-[360px] items-end justify-center gap-2 sm:gap-4">
+        <div className="relative flex h-[360px] items-end justify-center gap-2 sm:gap-3">
           {houses.map((house, i) => (
             <motion.div
               key={house.name}
@@ -38,30 +37,28 @@ export function Skyline() {
                 duration: 0.9,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="group relative flex w-full max-w-[76px] flex-col items-center justify-start rounded-t-lg border border-white/10 border-b-0 bg-white/[0.04] backdrop-blur-sm transition-colors hover:border-lime/50 hover:bg-lime/5"
+              className="group relative flex w-full max-w-[76px] flex-col items-center justify-start border-[3px] border-b-0 border-foreground bg-background"
             >
-              {/* windows */}
               <div className="mt-3 grid w-full grid-cols-2 gap-1.5 px-2">
                 {Array.from({ length: house.windows }).map((_, w) => (
                   <span
                     key={w}
-                    className="h-2 rounded-[2px] bg-lime/30 transition-colors group-hover:bg-lime group-hover:shadow-[0_0_6px_rgba(184,255,0,0.8)]"
+                    className={`h-2 border border-foreground/40 ${house.accent} opacity-70 transition-opacity group-hover:opacity-100`}
                   />
                 ))}
               </div>
-              {/* label */}
-              <div className="pointer-events-none absolute -top-14 flex flex-col items-center opacity-0 transition-opacity group-hover:opacity-100">
-                <span className="rounded-md border border-lime/30 bg-black/80 px-2 py-1 font-mono text-[10px] text-lime backdrop-blur">
+              <div className="pointer-events-none absolute -top-12 flex flex-col items-center opacity-0 transition-opacity group-hover:opacity-100">
+                <span className="border-[2px] border-foreground bg-lime px-2 py-1 font-mono text-[10px] font-bold text-background">
                   Stake TBA
                 </span>
               </div>
-              <span className="absolute -bottom-7 font-mono text-[10px] uppercase tracking-wider text-muted-foreground group-hover:text-lime">
+              <span className="absolute -bottom-7 font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground group-hover:text-lime">
                 {house.name}
               </span>
             </motion.div>
           ))}
         </div>
-        <div className="mt-10 h-px w-full bg-gradient-to-r from-transparent via-lime/40 to-transparent" />
+        <div className="mt-10 h-[3px] w-full bg-foreground" />
       </div>
     </SectionWrapper>
   )

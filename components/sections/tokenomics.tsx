@@ -7,14 +7,15 @@ import { SectionWrapper, staggerContainer, staggerItem } from '@/components/kit/
 import { tokenUtility } from '@/lib/data'
 
 const icons = [Lock, Vote, Gift]
+const stamps = ['bg-lime', 'bg-hot', 'bg-cyan']
 
 export function Tokenomics() {
   return (
     <SectionWrapper
       id="tokenomics"
-      eyebrow="$NBR · Robinhood Chain"
-      title={<>Utility first. Numbers later.</>}
-      subtitle="Supply, allocation, and rewards publish with the $NBR launch. Until then — only what the token is for."
+      eyebrow="$NBR · still useful"
+      title={<>Three jobs. Zero fake APRs.</>}
+      subtitle="Utility stays. Spreadsheet cosplay goes. Supply and rewards publish at launch on Robinhood Chain."
     >
       <motion.div
         variants={staggerContainer}
@@ -29,10 +30,12 @@ export function Tokenomics() {
             <motion.div key={item.title} variants={staggerItem}>
               <GlassCard glow className="flex h-full flex-col">
                 <div className="flex items-center gap-3">
-                  <div className="flex size-11 items-center justify-center rounded-xl border border-lime/30 bg-lime/10 text-lime">
+                  <div
+                    className={`flex size-11 items-center justify-center border-[3px] border-foreground text-background ${stamps[i]}`}
+                  >
                     <Icon className="size-5" />
                   </div>
-                  <h3 className="text-lg font-semibold">{item.title}</h3>
+                  <h3 className="font-display text-xl uppercase">{item.title}</h3>
                 </div>
                 <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">
                   {item.body}
@@ -42,9 +45,8 @@ export function Tokenomics() {
           )
         })}
       </motion.div>
-      <p className="mx-auto mt-8 max-w-2xl text-center font-mono text-xs leading-relaxed text-muted-foreground/80">
-        No circulating supply, APR, or allocation is published here. Do your own research when numbers
-        drop.
+      <p className="mx-auto mt-8 max-w-2xl border-[3px] border-dashed border-foreground/40 bg-card/60 px-4 py-3 text-center font-mono text-xs leading-relaxed text-muted-foreground">
+        No circulating supply, APR, or allocation on this page. DYOR when the numbers drop.
       </p>
     </SectionWrapper>
   )

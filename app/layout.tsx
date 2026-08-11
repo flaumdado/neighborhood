@@ -1,24 +1,32 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Inter, JetBrains_Mono } from 'next/font/google'
+import { Archivo_Black, Space_Grotesk, Space_Mono } from 'next/font/google'
 import './globals.css'
 
-const inter = Inter({
+const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
-  variable: '--font-inter',
+  variable: '--font-space-grotesk',
   display: 'swap',
 })
 
-const jetbrainsMono = JetBrains_Mono({
+const archivoBlack = Archivo_Black({
+  weight: '400',
   subsets: ['latin'],
-  variable: '--font-jetbrains-mono',
+  variable: '--font-archivo-black',
+  display: 'swap',
+})
+
+const spaceMono = Space_Mono({
+  weight: ['400', '700'],
+  subsets: ['latin'],
+  variable: '--font-space-mono',
   display: 'swap',
 })
 
 export const metadata: Metadata = {
-  title: 'Neighborhood — On-chain Meme Archive',
+  title: 'Neighborhood — The Family of Memes',
   description:
-    'The family of memes that never forgets. A crypto meme archive coming to Robinhood Chain — hashed relics, Ronte provenance, and $NBR utility at launch.',
+    'The family of memes that never forgets. On-chain archive coming to Robinhood Chain — relics, Ronte checks, and $NBR utility at launch.',
   keywords: [
     'Neighborhood',
     'NBR',
@@ -31,9 +39,9 @@ export const metadata: Metadata = {
     'EVM',
   ],
   openGraph: {
-    title: 'Neighborhood — On-chain Meme Archive',
+    title: 'Neighborhood — The Family of Memes',
     description:
-      'Coming to Robinhood Chain. Hashed meme relics, Ronte provenance, and $NBR — supply and allocation TBA at launch.',
+      'Coming to Robinhood Chain. Meme relics, Ronte provenance, and $NBR — supply TBA at launch.',
     type: 'website',
   },
   icons: {
@@ -44,7 +52,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'dark',
-  themeColor: '#050505',
+  themeColor: '#09060d',
 }
 
 export default function RootLayout({
@@ -55,7 +63,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} bg-background`}
+      className={`${spaceGrotesk.variable} ${archivoBlack.variable} ${spaceMono.variable} bg-background`}
     >
       <body className="font-sans antialiased">
         {children}

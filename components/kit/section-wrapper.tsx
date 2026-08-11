@@ -16,16 +16,17 @@ type SectionWrapperProps = {
 const container = {
   hidden: {},
   show: {
-    transition: { staggerChildren: 0.12, delayChildren: 0.05 },
+    transition: { staggerChildren: 0.1, delayChildren: 0.04 },
   },
 }
 
 const item = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { opacity: 0, y: 20, rotate: -1 },
   show: {
     opacity: 1,
     y: 0,
-    transition: { type: 'spring' as const, stiffness: 120, damping: 18 },
+    rotate: 0,
+    transition: { type: 'spring' as const, stiffness: 160, damping: 16 },
   },
 }
 
@@ -40,7 +41,7 @@ export function SectionWrapper({
   return (
     <section
       id={id}
-      className={cn('relative mx-auto w-full max-w-7xl px-5 py-24 sm:px-8 lg:py-32', className)}
+      className={cn('relative mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 lg:py-28', className)}
     >
       {(eyebrow || title || subtitle) && (
         <motion.div
@@ -48,12 +49,12 @@ export function SectionWrapper({
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: '-80px' }}
-          className="mx-auto mb-16 max-w-3xl text-center"
+          className="mx-auto mb-14 max-w-3xl text-center"
         >
           {eyebrow && (
             <motion.p
               variants={item}
-              className="mb-4 inline-flex items-center gap-2 rounded-full border border-lime/30 bg-lime/10 px-4 py-1.5 font-mono text-xs uppercase tracking-[0.2em] text-lime"
+              className="mb-5 inline-block -rotate-2 border-[3px] border-foreground bg-hot px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-background"
             >
               {eyebrow}
             </motion.p>
@@ -61,7 +62,7 @@ export function SectionWrapper({
           {title && (
             <motion.h2
               variants={item}
-              className="text-balance text-4xl font-semibold tracking-tight sm:text-5xl"
+              className="font-display text-stamp text-balance text-4xl leading-[0.95] sm:text-5xl lg:text-6xl"
             >
               {title}
             </motion.h2>
@@ -69,7 +70,7 @@ export function SectionWrapper({
           {subtitle && (
             <motion.p
               variants={item}
-              className="mt-5 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
+              className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
             >
               {subtitle}
             </motion.p>

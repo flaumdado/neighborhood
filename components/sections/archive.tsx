@@ -9,19 +9,23 @@ export function Archive() {
   return (
     <SectionWrapper
       id="archive"
-      eyebrow="The archive"
-      title={<>Relics of the neighborhood</>}
-      subtitle="Preview relics for the archive — each card stands for a hashed, Ronte-checked meme. Live mints land with the Robinhood Chain launch."
+      eyebrow="the archive"
+      title={<>Meet the roommates</>}
+      subtitle="Preview relics. Each sticker is a stand-in for a hashed, Ronte-checked neighbor. Real mints land on Robinhood Chain."
     >
       <motion.div
         variants={staggerContainer}
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: '-60px' }}
-        className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-3"
+        className="grid grid-cols-2 gap-5 sm:gap-6 lg:grid-cols-3"
       >
-        {memes.map((meme) => (
-          <motion.div key={meme.ticker} variants={staggerItem}>
+        {memes.map((meme, i) => (
+          <motion.div
+            key={meme.ticker}
+            variants={staggerItem}
+            className={i % 2 === 0 ? 'lg:rotate-[-1.5deg]' : 'lg:rotate-[1.5deg]'}
+          >
             <MemeNFTCard meme={meme} />
           </motion.div>
         ))}

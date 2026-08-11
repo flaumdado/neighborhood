@@ -22,20 +22,19 @@ export function GlowButton({
   ...rest
 }: GlowButtonProps) {
   const base =
-    'group relative inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-tight transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background'
+    'group relative inline-flex items-center justify-center gap-2 border-[3px] border-foreground px-6 py-3 font-display text-sm uppercase tracking-wide transition-transform duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-background'
 
   const variants = {
     primary:
-      'bg-primary text-primary-foreground shadow-[0_0_30px_-4px_rgba(184,255,0,0.6)] hover:shadow-[0_0_45px_0px_rgba(184,255,0,0.75)]',
+      'bg-primary text-primary-foreground shadow-[5px_5px_0_0_#ff4ecd] hover:-translate-y-0.5 hover:shadow-[7px_7px_0_0_#ff4ecd]',
     ghost:
-      'border border-white/15 bg-white/5 text-foreground backdrop-blur-xl hover:border-lime/50 hover:text-lime',
+      'bg-background text-foreground shadow-[5px_5px_0_0_#39e0ff] hover:-translate-y-0.5 hover:shadow-[7px_7px_0_0_#39e0ff]',
   }
 
   const content = (
     <motion.span
-      whileHover={{ scale: 1.04 }}
-      whileTap={{ scale: 0.96 }}
-      transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+      whileTap={{ scale: 0.96, x: 2, y: 2 }}
+      transition={{ type: 'spring', stiffness: 500, damping: 22 }}
       className={cn(base, variants[variant], className)}
     >
       {children}

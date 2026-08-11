@@ -10,9 +10,9 @@ export function Dao() {
   return (
     <SectionWrapper
       id="dao"
-      eyebrow="Governance · preview"
-      title={<>The DAO decides what stays</>}
-      subtitle="Example proposals — not live votes. When $NBR launches on Robinhood Chain, holders will steer what joins the archive."
+      eyebrow="dao · preview only"
+      title={<>The group chat decides</>}
+      subtitle="Fake proposals for flavor. When $NBR launches, holders steer what gets a house key."
     >
       <motion.div
         variants={staggerContainer}
@@ -26,33 +26,27 @@ export function Dao() {
             <GlassCard className="p-5">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-4">
-                  <span className="mt-0.5 font-mono text-xs text-lime">{p.id}</span>
+                  <span className="mt-0.5 border-[2px] border-foreground bg-lime px-1.5 py-0.5 font-mono text-[10px] font-bold text-background">
+                    {p.id}
+                  </span>
                   <p className="max-w-md text-sm font-medium leading-snug">{p.title}</p>
                 </div>
-                <div className="flex items-center gap-4">
-                  <span
-                    className={`rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider ${
-                      p.status === 'Preview'
-                        ? 'border-lime/40 bg-lime/10 text-lime'
-                        : 'border-white/15 bg-white/5 text-muted-foreground'
-                    }`}
-                  >
-                    {p.status}
-                  </span>
-                </div>
+                <span className="inline-flex w-fit border-[2px] border-foreground bg-hot px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-background">
+                  {p.status}
+                </span>
               </div>
               <div className="mt-4">
-                <div className="mb-1.5 flex justify-between font-mono text-xs text-muted-foreground">
-                  <span>For</span>
+                <div className="mb-1.5 flex justify-between font-mono text-xs font-bold text-muted-foreground">
+                  <span>FOR</span>
                   <span className="text-lime">{p.for}%</span>
                 </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                <div className="h-3 w-full overflow-hidden border-[2px] border-foreground bg-background">
                   <motion.div
                     initial={{ width: 0 }}
                     whileInView={{ width: `${p.for}%` }}
                     viewport={{ once: true }}
-                    transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-                    className="h-full rounded-full bg-lime shadow-[0_0_10px_rgba(184,255,0,0.7)]"
+                    transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+                    className="h-full bg-lime"
                   />
                 </div>
               </div>
@@ -63,7 +57,7 @@ export function Dao() {
 
       <div className="mt-10 flex justify-center">
         <GlowButton href="#tokenomics" variant="ghost">
-          About $NBR governance
+          $NBR governance jobs
         </GlowButton>
       </div>
     </SectionWrapper>

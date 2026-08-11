@@ -7,14 +7,15 @@ import { SectionWrapper, staggerContainer, staggerItem } from '@/components/kit/
 import { features } from '@/lib/data'
 
 const icons = [Boxes, Fingerprint, Coins, Network]
+const accents = ['bg-lime', 'bg-hot', 'bg-cyan', 'bg-foreground']
 
 export function Features() {
   return (
     <SectionWrapper
       id="features"
-      eyebrow="How it works"
-      title={<>Built to outlive the internet</>}
-      subtitle="Four systems keep every meme provably original, permanently stored, and economically alive."
+      eyebrow="how the house works"
+      title={<>Memes first. Rails included.</>}
+      subtitle="Same utility — just said like a neighbor, not a pitch deck. Four jobs keep the family alive."
     >
       <motion.div
         variants={staggerContainer}
@@ -28,16 +29,16 @@ export function Features() {
           return (
             <motion.div key={feature.title} variants={staggerItem}>
               <GlassCard glow className="h-full">
-                <div className="flex size-11 items-center justify-center rounded-xl border border-lime/30 bg-lime/10 text-lime">
+                <div
+                  className={`flex size-11 items-center justify-center border-[3px] border-foreground text-background ${accents[i]}`}
+                >
                   <Icon className="size-5" />
                 </div>
-                <p className="mt-5 font-mono text-[11px] uppercase tracking-wider text-lime/70">
+                <p className="mt-5 font-mono text-[11px] font-bold uppercase tracking-wider text-hot">
                   {feature.tag}
                 </p>
-                <h3 className="mt-2 text-lg font-semibold">{feature.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {feature.body}
-                </p>
+                <h3 className="mt-2 font-display text-lg uppercase">{feature.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{feature.body}</p>
               </GlassCard>
             </motion.div>
           )

@@ -24,9 +24,12 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-lime: var(--lime);
+  --color-hot: var(--hot);
+  --color-cyan: var(--cyan);
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo-black), var(--font-space-grotesk), sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, monospace;
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -38,26 +41,28 @@
 
 :root {
   color-scheme: dark;
-  --background: #050505;
-  --foreground: #f4f4f4;
-  --card: #0a0a0a;
-  --card-foreground: #f4f4f4;
-  --popover: #0a0a0a;
-  --popover-foreground: #f4f4f4;
+  --background: #09060d;
+  --foreground: #fff8f0;
+  --card: #140f18;
+  --card-foreground: #fff8f0;
+  --popover: #140f18;
+  --popover-foreground: #fff8f0;
   --primary: #b8ff00;
-  --primary-foreground: #050505;
-  --secondary: #141414;
-  --secondary-foreground: #f4f4f4;
-  --muted: #101010;
-  --muted-foreground: #8a8a8a;
-  --accent: #1a1a1a;
-  --accent-foreground: #f4f4f4;
+  --primary-foreground: #09060d;
+  --secondary: #1c1524;
+  --secondary-foreground: #fff8f0;
+  --muted: #16101c;
+  --muted-foreground: #a89bb0;
+  --accent: #22182c;
+  --accent-foreground: #fff8f0;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: rgba(255, 255, 255, 0.1);
-  --input: rgba(255, 255, 255, 0.15);
+  --border: rgba(255, 248, 240, 0.14);
+  --input: rgba(255, 248, 240, 0.18);
   --ring: #b8ff00;
   --lime: #b8ff00;
-  --radius: 0.75rem;
+  --hot: #ff4ecd;
+  --cyan: #39e0ff;
+  --radius: 0.35rem;
 }
 
 @layer base {
@@ -70,22 +75,60 @@
   body {
     @apply bg-background text-foreground;
     -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 10% -10%, rgba(255, 78, 205, 0.12), transparent 55%),
+      radial-gradient(ellipse 70% 40% at 90% 0%, rgba(57, 224, 255, 0.1), transparent 50%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(184, 255, 0, 0.08), transparent 55%);
+    background-attachment: fixed;
   }
   ::selection {
-    background: var(--lime);
-    color: #050505;
+    background: var(--hot);
+    color: #09060d;
+  }
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
   }
 }
 
 @layer utilities {
   .text-glow {
-    text-shadow: 0 0 24px rgba(184, 255, 0, 0.5);
+    text-shadow:
+      0 0 18px rgba(184, 255, 0, 0.55),
+      3px 3px 0 rgba(255, 78, 205, 0.45);
   }
-  .grid-bg {
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-    background-size: 48px 48px;
+  .text-stamp {
+    text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.65);
+  }
+  .rainbow-strip {
+    background: linear-gradient(
+      90deg,
+      #ff0040,
+      #ff7a00,
+      #b8ff00,
+      #39e0ff,
+      #ff4ecd,
+      #ff0040
+    );
+    background-size: 200% 100%;
+  }
+  .noise-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  }
+  .sticker {
+    border: 3px solid #fff8f0;
+    box-shadow:
+      5px 5px 0 #09060d,
+      8px 8px 0 var(--lime);
+  }
+  .sticker-hot {
+    border: 3px solid #fff8f0;
+    box-shadow:
+      5px 5px 0 #09060d,
+      8px 8px 0 var(--hot);
   }
   .mask-fade-b {
     -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
@@ -101,6 +144,17 @@
     transform: translateX(-50%);
   }
 }
+@keyframes rainbow-shift {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 200% 50%;
+  }
+}
 .animate-marquee {
-  animation: marquee 40s linear infinite;
+  animation: marquee 28s linear infinite;
+}
+.animate-rainbow {
+  animation: rainbow-shift 8s linear infinite;
 }

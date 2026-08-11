@@ -1,4 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Neighborhood">
-  <rect width="512" height="512" rx="96" fill="#b8ff00"/>
-  <path fill="#050505" d="M128 110h72v292h-72zm184 0h72v292h-72zM200 110h68L384 320v82h-68L200 192z"/>
+  <rect width="512" height="512" fill="#b8ff00"/>
+  <rect x="40" y="40" width="432" height="432" fill="#fff8f0"/>
+  <rect x="68" y="68" width="376" height="376" fill="#09060d"/>
+  <rect x="68" y="68" width="75.2" height="56" fill="#ff0040"/>
+  <rect x="143.2" y="68" width="75.2" height="56" fill="#ff7a00"/>
+  <rect x="218.4" y="68" width="75.2" height="56" fill="#b8ff00"/>
+  <rect x="293.6" y="68" width="75.2" height="56" fill="#39e0ff"/>
+  <rect x="368.8" y="68" width="75.2" height="56" fill="#ff4ecd"/>
+  <!-- Latin N: stems + TL→BR diagonal -->
+  <rect x="118" y="150" width="72" height="260" fill="#fff8f0"/>
+  <rect x="322" y="150" width="72" height="260" fill="#fff8f0"/>
+  <polygon points="118,150 190,150 394,410 322,410" fill="#fff8f0"/>
+  <rect x="360" y="360" width="60" height="60" fill="#fff8f0"/>
+  <rect x="368" y="368" width="44" height="44" fill="#ff4ecd"/>
 </svg>

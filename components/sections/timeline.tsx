@@ -4,55 +4,89 @@ import { motion, useScroll, useTransform } from 'motion/react'
 import { useRef } from 'react'
 import { SectionWrapper } from '@/components/kit/section-wrapper'
 import { timeline } from '@/lib/data'
+import { cn } from '@/lib/utils'
+
+const stamps = ['bg-lime', 'bg-hot', 'bg-cyan', 'bg-lime', 'bg-hot'] as const
 
 export function Timeline() {
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ['start 70%', 'end 70%'],
+    offset: ['start 75%', 'end 60%'],
   })
   const scaleY = useTransform(scrollYProgress, [0, 1], [0, 1])
 
   return (
     <SectionWrapper
       id="tree"
-      eyebrow="Family tree"
+      eyebrow="family tree"
       title={<>Every meme has ancestors</>}
-      subtitle="Trace the bloodline of internet culture — a living genealogy drawn block by block."
+      subtitle="Bloodline of internet culture — drawn block by block, neighbor by neighbor."
     >
-      <div ref={ref} className="relative mx-auto max-w-3xl">
-        {/* base line */}
-        <div className="absolute left-4 top-2 h-full w-px bg-white/10 sm:left-1/2" />
-        {/* drawing line */}
+      <div ref={ref} className="relative mx-auto max-w-2xl">
+        <div className="absolute bottom-4 left-[1.15rem] top-4 w-[3px] bg-foreground/20 sm:left-1/2 sm:-translate-x-1/2" />
         <motion.div
           style={{ scaleY }}
-          className="absolute left-4 top-2 h-full w-px origin-top bg-lime shadow-[0_0_12px_2px_rgba(184,255,0,0.6)] sm:left-1/2"
+          className="absolute bottom-4 left-[1.15rem] top-4 w-[3px] origin-top bg-lime sm:left-1/2 sm:-translate-x-1/2"
         />
 
-        <div className="flex flex-col gap-12">
+        <div className="flex flex-col gap-10 sm:gap-14">
           {timeline.map((node, i) => {
             const isLeft = i % 2 === 0
+            const stamp = stamps[i % stamps.length]
+
             return (
               <motion.div
                 key={node.year}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                className={`relative flex flex-col pl-12 sm:w-1/2 sm:pl-0 ${
-                  isLeft ? 'sm:self-start sm:pr-12 sm:text-right' : 'sm:self-end sm:pl-12'
-                }`}
+                initial={{ opacity: 0, y: 28, rotate: isLeft ? -2 : 2 }}
+                whileInView={{ opacity: 1, y: 0, rotate: isLeft ? -1.5 : 1.5 }}
+                viewport={{ once: true, margin: '-50px' }}
+                transition={{ type: 'spring', stiffness: 160, damping: 18 }}
+                className={cn(
+                  'relative pl-14 sm:w-[calc(50%-1.5rem)] sm:pl-0',
+                  isLeft ? 'sm:self-start sm:pr-0' : 'sm:self-end',
+                )}
               >
+                {/* node on the rail */}
                 <span
-                  className={`absolute top-1 z-10 flex size-8 items-center justify-center rounded-full border border-lime/50 bg-black text-lime shadow-[0_0_16px_-2px_rgba(184,255,0,0.7)] left-0 sm:left-auto ${
-                    isLeft ? 'sm:-right-4' : 'sm:-left-4'
-                  }`}
+                  className={cn(
+                    'absolute left-0 top-5 z-10 flex size-9 items-center justify-center border-[3px] border-foreground bg-background sm:top-6',
+                    isLeft
+                      ? 'sm:left-auto sm:right-0 sm:translate-x-1/2'
+                      : 'sm:left-0 sm:-translate-x-1/2',
+                    stamp,
+                  )}
+                  aria-hidden
                 >
-                  <span className="size-2 rounded-full bg-lime" />
+                  <span className="size-2.5 bg-background" />
                 </span>
-                <span className="font-mono text-sm text-lime">{node.year}</span>
-                <h3 className="mt-1 text-xl font-semibold">{node.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{node.body}</p>
+
+                <article
+                  className={cn(
+                    'border-[3px] border-foreground bg-card p-5 shadow-[6px_6px_0_0_#09060d]',
+                    i % 3 === 0 && 'shadow-[6px_6px_0_0_#b8ff00]',
+                    i % 3 === 1 && 'shadow-[6px_6px_0_0_#ff4ecd]',
+                    i % 3 === 2 && 'shadow-[6px_6px_0_0_#39e0ff]',
+                  )}
+                >
+                  <div className="mb-3 flex flex-wrap items-center gap-2">
+                    <span
+                      className={cn(
+                        'border-[2px] border-foreground px-2 py-1 font-mono text-xs font-bold text-background',
+                        stamp,
+                      )}
+                    >
+                      {node.year}
+                    </span>
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+                      era {String(i + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+                  <h3 className="font-display text-xl uppercase leading-tight tracking-tight text-foreground">
+                    {node.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{node.body}</p>
+                </article>
               </motion.div>
             )
           })}

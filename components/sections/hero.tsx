@@ -1,22 +1,22 @@
 'use client'
 
 import { motion, useScroll, useTransform } from 'motion/react'
-import { ArrowUpRight, ShieldCheck } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { useRef } from 'react'
 import { GlowButton } from '@/components/kit/glow-button'
 import { MemeNFTCard } from '@/components/meme-nft-card'
 import { memes } from '@/lib/data'
 
 const floating = [
-  { meme: memes[0], className: 'left-[2%] top-[14%] w-40 sm:w-48', delay: 0.2, drift: [-14, 14] },
-  { meme: memes[1], className: 'right-[3%] top-[8%] w-36 sm:w-44', delay: 0.35, drift: [12, -12] },
-  { meme: memes[4], className: 'left-[6%] bottom-[8%] w-32 sm:w-40', delay: 0.5, drift: [10, -8] },
-  { meme: memes[3], className: 'right-[5%] bottom-[10%] w-36 sm:w-44', delay: 0.65, drift: [-10, 12] },
+  { meme: memes[0], className: 'left-[1%] top-[12%] w-40 sm:w-48 -rotate-6', delay: 0.2, drift: [-14, 14] },
+  { meme: memes[1], className: 'right-[2%] top-[6%] w-36 sm:w-44 rotate-6', delay: 0.35, drift: [12, -12] },
+  { meme: memes[4], className: 'left-[5%] bottom-[6%] w-32 sm:w-40 rotate-3', delay: 0.5, drift: [10, -8] },
+  { meme: memes[3], className: 'right-[4%] bottom-[8%] w-36 sm:w-44 -rotate-3', delay: 0.65, drift: [-10, 12] },
 ]
 
 const word = {
-  hidden: { opacity: 0, y: 28, filter: 'blur(8px)' },
-  show: { opacity: 1, y: 0, filter: 'blur(0px)' },
+  hidden: { opacity: 0, y: 32, rotate: -2 },
+  show: { opacity: 1, y: 0, rotate: 0 },
 }
 
 export function Hero() {
@@ -25,13 +25,13 @@ export function Hero() {
     target: ref,
     offset: ['start start', 'end start'],
   })
-  const y = useTransform(scrollYProgress, [0, 1], [0, 180])
+  const y = useTransform(scrollYProgress, [0, 1], [0, 140])
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0])
 
   return (
-    <section id="top" ref={ref} className="relative overflow-hidden pb-24 pt-36 sm:pt-44">
-      <div className="pointer-events-none absolute inset-0 grid-bg mask-fade-b opacity-60" />
-      <div className="pointer-events-none absolute left-1/2 top-0 -z-0 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-lime/20 blur-[140px]" />
+    <section id="top" ref={ref} className="relative overflow-hidden pb-20 pt-32 sm:pt-40">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-2 rainbow-strip animate-rainbow" />
+      <div className="pointer-events-none absolute inset-0 noise-overlay opacity-[0.07] mix-blend-overlay" />
 
       <motion.div style={{ opacity }} className="pointer-events-none absolute inset-0 hidden lg:block">
         {floating.map(({ meme, className, delay, drift }, i) => (
@@ -44,11 +44,11 @@ export function Hero() {
               y: drift,
             }}
             transition={{
-              opacity: { delay, duration: 0.8 },
-              scale: { delay, duration: 0.8 },
+              opacity: { delay, duration: 0.7 },
+              scale: { delay, duration: 0.7 },
               y: {
                 delay,
-                duration: 6 + i,
+                duration: 5.5 + i,
                 repeat: Number.POSITIVE_INFINITY,
                 repeatType: 'reverse',
                 ease: 'easeInOut',
@@ -56,81 +56,88 @@ export function Hero() {
             }}
             className={`pointer-events-auto absolute ${className}`}
           >
-            <div className="opacity-90">
-              <MemeNFTCard meme={meme} priority />
-            </div>
+            <MemeNFTCard meme={meme} priority />
           </motion.div>
         ))}
       </motion.div>
 
       <motion.div
         style={{ y }}
-        className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-5 text-center"
+        className="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-5 text-center"
       >
-        <motion.span
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mb-6 inline-flex items-center gap-2 rounded-full border border-lime/30 bg-lime/10 px-4 py-1.5 font-mono text-xs uppercase tracking-[0.2em] text-lime"
+        <motion.p
+          initial={{ opacity: 0, y: 12, rotate: -3 }}
+          animate={{ opacity: 1, y: 0, rotate: -2 }}
+          transition={{ duration: 0.5 }}
+          className="mb-6 inline-block border-[3px] border-foreground bg-lime px-3 py-1 font-mono text-xs font-bold uppercase tracking-widest text-background"
         >
-          <ShieldCheck className="size-3.5" />
-          Coming to Robinhood Chain
-        </motion.span>
+          Robinhood Chain · coming soon
+        </motion.p>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.15 }}
+          className="font-display text-stamp mb-3 text-lime text-glow text-2xl sm:text-3xl"
+        >
+          Neighborhood
+        </motion.p>
 
         <motion.h1
           initial="hidden"
           animate="show"
-          transition={{ staggerChildren: 0.12, delayChildren: 0.1 }}
-          className="text-balance text-5xl font-semibold leading-[0.95] tracking-tight sm:text-7xl"
+          transition={{ staggerChildren: 0.1, delayChildren: 0.12 }}
+          className="font-display text-stamp text-balance text-5xl leading-[0.9] sm:text-7xl lg:text-8xl"
         >
           <motion.span variants={word} className="block">
             The family of memes
           </motion.span>
-          <motion.span variants={word} className="block">
-            that <span className="text-lime text-glow">never forgets</span>.
+          <motion.span variants={word} className="mt-2 block">
+            that <span className="text-hot">never</span>{' '}
+            <span className="text-cyan">forgets</span>
           </motion.span>
         </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.7 }}
-          className="mt-7 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
+          transition={{ delay: 0.45, duration: 0.6 }}
+          className="mt-7 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
         >
-          Neighborhood is an on-chain archive of crypto culture — hashed relics, Ronte provenance,
-          and <span className="font-mono text-foreground">$NBR</span> utility at launch. Browse the
-          preview. Numbers drop when the token does.
+          Internet culture, hashed and housed. Preview the archive now — live mints, Ronte checks,
+          and <span className="font-mono font-bold text-lime">$NBR</span> utility drop with the
+          launch. Numbers TBA. Vibes permanent.
         </motion.p>
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.65, duration: 0.7 }}
-          className="mt-9 flex flex-col items-center gap-3 sm:flex-row"
+          transition={{ delay: 0.6, duration: 0.6 }}
+          className="mt-9 flex flex-col items-center gap-4 sm:flex-row"
         >
           <GlowButton href="#archive">
-            Explore the Archive
+            Loot the Archive
             <ArrowUpRight className="size-4" />
           </GlowButton>
           <GlowButton href="#tokenomics" variant="ghost">
-            About $NBR
+            What $NBR does
           </GlowButton>
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.9, duration: 0.8 }}
-          className="mt-14 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 font-mono text-xs text-muted-foreground"
+          transition={{ delay: 0.85 }}
+          className="mt-12 flex flex-wrap items-center justify-center gap-3 font-mono text-[11px] font-bold uppercase tracking-wider"
         >
-          <span>
-            Chain <span className="text-foreground">Robinhood</span>
+          <span className="border-[3px] border-foreground bg-card px-3 py-1.5">
+            Chain <span className="text-lime">Robinhood</span>
           </span>
-          <span>
-            Archive <span className="text-foreground">preview</span>
+          <span className="border-[3px] border-foreground bg-card px-3 py-1.5">
+            Archive <span className="text-hot">preview</span>
           </span>
-          <span>
-            $NBR <span className="text-foreground">TBA</span>
+          <span className="border-[3px] border-foreground bg-card px-3 py-1.5">
+            $NBR <span className="text-cyan">TBA</span>
           </span>
         </motion.div>
       </motion.div>

@@ -13,12 +13,11 @@ type GlassCardProps = {
 export function GlassCard({ children, className, glow = false }: GlassCardProps) {
   return (
     <motion.div
-      whileHover={{ y: -4 }}
-      transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+      whileHover={{ y: -6, rotate: -1.25 }}
+      transition={{ type: 'spring', stiffness: 320, damping: 18 }}
       className={cn(
-        'relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-xl transition-colors duration-300 hover:border-lime/40',
-        glow &&
-          'hover:shadow-[0_0_50px_-12px_rgba(184,255,0,0.4)]',
+        'relative overflow-hidden border-[3px] border-foreground bg-card p-5',
+        glow ? 'sticker' : 'shadow-[5px_5px_0_0_#09060d]',
         className,
       )}
     >

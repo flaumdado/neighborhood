@@ -24,41 +24,41 @@ export function RontePacks() {
   return (
     <SectionWrapper
       id="ronte"
-      eyebrow="Ronte packs · preview"
-      title={<>Meet the neighbors</>}
-      subtitle="Try the pack rip UI. On-chain minting and fairness proofs ship with the launch — this preview is local and free."
+      eyebrow="ronte packs · free demo"
+      title={<>Rip a pack. Blame RNG.</>}
+      subtitle="Local preview only — no mint, no wallet. Real packs + fair draws land with the Robinhood Chain launch."
     >
       <div className="mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-2">
         <div className="relative flex justify-center">
-          <div className="pointer-events-none absolute inset-0 m-auto size-64 rounded-full bg-lime/20 blur-[100px]" />
           <AnimatePresence mode="wait">
             {!opened ? (
               <motion.button
                 key="pack"
                 type="button"
                 onClick={openPack}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1, y: [0, -10, 0] }}
-                exit={{ opacity: 0, scale: 0.8, rotateY: 90 }}
-                transition={{ y: { repeat: Number.POSITIVE_INFINITY, duration: 3, ease: 'easeInOut' } }}
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.97 }}
-                className="relative flex aspect-[3/4] w-56 flex-col items-center justify-center gap-4 rounded-3xl border border-lime/30 bg-gradient-to-b from-lime/15 to-white/[0.03] backdrop-blur-xl shadow-[0_0_60px_-12px_rgba(184,255,0,0.5)]"
+                initial={{ opacity: 0, scale: 0.9, rotate: -4 }}
+                animate={{ opacity: 1, scale: 1, rotate: -3, y: [0, -8, 0] }}
+                exit={{ opacity: 0, scale: 0.8, rotate: 12 }}
+                transition={{ y: { repeat: Number.POSITIVE_INFINITY, duration: 2.6, ease: 'easeInOut' } }}
+                whileHover={{ scale: 1.05, rotate: 2 }}
+                whileTap={{ scale: 0.96 }}
+                className="relative flex aspect-[3/4] w-56 flex-col items-center justify-center gap-4 border-[3px] border-foreground bg-hot text-background shadow-[8px_8px_0_0_#b8ff00]"
                 aria-label="Open a Ronte pack"
               >
-                <Sparkles className="size-10 text-lime" />
-                <span className="font-mono text-sm uppercase tracking-[0.2em] text-lime">
-                  Ronte Pack
+                <div className="absolute inset-x-0 top-0 h-2 rainbow-strip animate-rainbow" />
+                <Sparkles className="size-10" />
+                <span className="font-display text-xl uppercase">Ronte Pack</span>
+                <span className="font-mono text-xs font-bold uppercase tracking-widest">
+                  tap to rip
                 </span>
-                <span className="text-xs text-muted-foreground">Tap to rip</span>
               </motion.button>
             ) : (
               <motion.div key="cards" className="grid w-full grid-cols-3 gap-3">
                 {drop.map((meme, i) => (
                   <motion.div
                     key={meme.ticker}
-                    initial={{ opacity: 0, y: -60, rotate: -8 }}
-                    animate={{ opacity: 1, y: 0, rotate: 0 }}
+                    initial={{ opacity: 0, y: -60, rotate: -10 }}
+                    animate={{ opacity: 1, y: 0, rotate: i % 2 === 0 ? -2 : 2 }}
                     transition={{
                       delay: i * 0.12,
                       type: 'spring',
@@ -75,26 +75,28 @@ export function RontePacks() {
         </div>
 
         <div>
-          <h3 className="text-2xl font-semibold">Random. Rare. Coming on-chain.</h3>
+          <h3 className="font-display text-3xl uppercase">Random. Rare. Later on-chain.</h3>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            Ronte packs will draw from the family tree on Robinhood Chain. Pull a Genesis relic and
-            join its meme house — staking and rewards details publish with $NBR.
+            Packs will pull from the family tree on Robinhood Chain. Hit Genesis and you join that
+            meme house — staking details ride with $NBR.
           </p>
-          <ul className="mt-6 space-y-3 font-mono text-sm">
-            {['UI preview only — no mint yet', 'Fair draws planned at launch', 'Genesis relics stay the rarest tier'].map(
-              (line) => (
-                <li key={line} className="flex items-center gap-3 text-muted-foreground">
-                  <span className="size-1.5 rounded-full bg-lime shadow-[0_0_8px_rgba(184,255,0,0.8)]" />
-                  {line}
-                </li>
-              ),
-            )}
+          <ul className="mt-6 space-y-3 font-mono text-sm font-bold">
+            {[
+              'UI demo — zero mint',
+              'Fair draws planned at launch',
+              'Genesis stays the spicy tier',
+            ].map((line) => (
+              <li key={line} className="flex items-center gap-3 text-muted-foreground">
+                <span className="size-3 border-[2px] border-foreground bg-lime" />
+                {line}
+              </li>
+            ))}
           </ul>
           <div className="mt-8">
             {opened ? (
               <GlowButton onClick={openPack} variant="ghost">
                 <RefreshCw className="size-4" />
-                Rip another pack
+                Rip again
               </GlowButton>
             ) : (
               <GlowButton onClick={openPack}>Open a Ronte Pack</GlowButton>

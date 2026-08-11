@@ -76,51 +76,51 @@ export const trustedMemes = [
 export const timeline = [
   {
     year: '2011',
-    title: 'The First Neighbors',
-    body: 'Nyan Cat and the earliest relics mark the root of the family tree — culture before the chain.',
+    title: 'First neighbors move in',
+    body: 'Nyan flies in. Genesis relics plant the root of the family tree — culture before coins.',
   },
   {
     year: '2013',
-    title: 'Doge Enters the Block',
-    body: 'Such wow. Doge kicks off the memecoin era that the archive is built to remember.',
+    title: 'Doge enters the chat',
+    body: 'Such wow. Memecoins become a bloodline. The archive starts remembering on purpose.',
   },
   {
     year: '2017',
-    title: 'The Great Fork',
-    body: 'Chad, Wojak and the reaction-meme dynasty branch off — each house with its own bloodline.',
+    title: 'The great fork',
+    body: 'Chad, Wojak, and the reaction dynasty split into houses. Everyone picks a side.',
   },
   {
     year: '2021',
-    title: 'GM Renaissance',
-    body: 'On-chain culture explodes. The idea of a shared meme archive starts to take shape.',
+    title: 'GM renaissance',
+    body: 'On-chain culture goes nuclear. Someone says “we should keep this forever.” Correct.',
   },
   {
     year: '2026',
-    title: 'Neighborhood on Robinhood Chain',
-    body: 'Landing the archive on Robinhood Chain — an EVM L2 — with $NBR as the neighborhood currency at launch.',
+    title: 'Neighborhood × Robinhood Chain',
+    body: 'Family moves onto an EVM L2. $NBR becomes the neighborhood currency at launch.',
   },
 ]
 
 export const features = [
   {
     title: 'Hashed relics',
-    body: 'Each meme in the archive is content-addressed and recorded on-chain so the record can outlive any single host.',
-    tag: 'On-chain record',
+    body: 'Every meme gets a content hash on-chain so the receipt outlives any host, feed, or “deleted” button.',
+    tag: 'On-chain receipt',
   },
   {
-    title: 'Ronte provenance',
-    body: 'Ronte is our label for originality checks — tracing a meme back to its earliest known source before it joins the neighborhood.',
+    title: 'Ronte checks',
+    body: 'Ronte = originality sniff test. Trace a meme to its earliest known source before it gets a house key.',
     tag: 'Provenance',
   },
   {
     title: '$NBR utility',
-    body: 'At launch, $NBR is meant to align collectors and curators: stake against meme houses, vote on the archive, reward creators.',
-    tag: 'Token',
+    body: 'Stake on meme houses, vote what stays in the archive, tip the original creators. Utility first — supply later.',
+    tag: 'Token jobs',
   },
   {
-    title: 'The Family Tree',
-    body: 'Explore how every meme descends from its ancestors in a living genealogy of internet culture.',
-    tag: 'Genealogy',
+    title: 'Family tree',
+    body: 'See who descended from whom. Genealogy of internet culture, drawn like a chaotic family reunion.',
+    tag: 'Bloodline',
   },
 ]
 
@@ -128,20 +128,20 @@ export const features = [
 export const tokenUtility = [
   {
     title: 'Stake',
-    body: 'Lock $NBR against meme houses to signal belief and rank the skyline. Exact rewards publish at launch.',
+    body: 'Park $NBR on a meme house to flex belief and grow the skyline. Rewards publish at launch — not here.',
   },
   {
     title: 'Vote',
-    body: 'Holders help decide which memes get archived and how the treasury is steered — governance, not a prospectus.',
+    body: 'Holders help pick which memes get archived and how the treasury moves. Governance energy, not a whitepaper flex.',
   },
   {
     title: 'Reward',
-    body: 'Original creators are meant to earn when their relics circulate. Rates and split TBD with the token launch.',
+    body: 'Creators should eat when their relics circulate. Exact split drops with the $NBR launch.',
   },
 ]
 
 export const proposals = [
-  { id: 'NBR-042', title: 'Archive the "This is Fine" dog as a Genesis relic', for: 82, status: 'Preview' },
-  { id: 'NBR-041', title: 'Prioritize pre-2015 memes in the first curation wave', for: 67, status: 'Preview' },
-  { id: 'NBR-039', title: 'Ship Ronte provenance checks with the first mint wave', for: 94, status: 'Preview' },
+  { id: 'NBR-042', title: 'Let the "This is Fine" dog into Genesis housing', for: 82, status: 'Preview' },
+  { id: 'NBR-041', title: 'Prioritize pre-2015 relics in wave one', for: 67, status: 'Preview' },
+  { id: 'NBR-039', title: 'Ship Ronte checks with the first mint wave', for: 94, status: 'Preview' },
 ]
