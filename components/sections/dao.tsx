@@ -31,8 +31,8 @@ export function Dao() {
                   </span>
                   <p className="max-w-md text-sm font-medium leading-snug">{p.title}</p>
                 </div>
-                <span className="inline-flex w-fit border-[2px] border-foreground bg-hot px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-background">
-                  {p.status}
+                <span className="inline-flex w-fit font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-hot/80">
+                  · {p.status}
                 </span>
               </div>
               <div className="mt-4">
