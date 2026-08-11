@@ -23,12 +23,20 @@ const spaceMono = Space_Mono({
   display: 'swap',
 })
 
+function getSiteUrl() {
+  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL)
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`
+  return 'http://localhost:3000'
+}
+
 const siteTitle = 'Neighborhood — The Family of Memes'
 const siteDescription =
   'The family of memes that never forgets. Preview archive coming to Robinhood Chain — relics, Ronte checks, and $NBR utility at launch. Supply TBA.'
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+  metadataBase: new URL(getSiteUrl()),
   title: siteTitle,
   description: siteDescription,
   keywords: [
