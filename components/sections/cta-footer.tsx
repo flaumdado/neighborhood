@@ -6,15 +6,14 @@ import { GlowButton } from '@/components/kit/glow-button'
 import { X_URL, X_HANDLE, XIcon } from '@/lib/socials'
 
 const footerLinks = {
-  Protocol: [
-    { label: 'Archive', href: '#archive' },
-    { label: 'Ronte Packs', href: '#ronte' },
-    { label: 'Family Tree', href: '#tree' },
+  Start: [
+    { label: 'Wave 0 waitlist', href: '/#wave0' },
+    { label: 'Houses & cabinet', href: '/inventory' },
+    { label: 'The Paper', href: '/whitepaper' },
   ],
-  Token: [
-    { label: 'About $NBR', href: '#tokenomics' },
-    { label: 'Governance preview', href: '#dao' },
-    { label: 'Skyline', href: '#skyline' },
+  Later: [
+    { label: 'About $NBR', href: '/#tokenomics' },
+    { label: 'Archive', href: '/#archive' },
   ],
 }
 
@@ -32,26 +31,25 @@ export function CtaFooter() {
           <div className="pointer-events-none absolute inset-x-0 top-0 h-2.5 rainbow-strip animate-rainbow" />
           <div className="relative">
             <p className="mb-4 inline-block -rotate-2 border-[3px] border-foreground bg-lime px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-background">
-              doors open soon
+              wave 0
             </p>
             <h2 className="font-display text-stamp text-balance text-4xl leading-[0.95] sm:text-6xl">
-              Move into the{' '}
-              <span className="text-hot">Neigh</span>
-              <span className="text-cyan">bor</span>
-              <span className="text-lime">hood</span>
+              Join the{' '}
+              <span className="text-hot">wait</span>
+              <span className="text-cyan">list</span>
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-pretty text-muted-foreground">
-              Join the family on X for launch drops. Preview the archive here — $NBR and mints land
-              with Robinhood Chain. Supply TBA.
+              Reserve a Wave 0 spot, then claim houses when mint opens. Follow on X for the sync
+              drop.
             </p>
             <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <GlowButton href={X_URL} external>
+              <GlowButton href="/#wave0">
+                Join Wave 0
+                <ArrowUpRight className="size-4" />
+              </GlowButton>
+              <GlowButton href={X_URL} external variant="ghost">
                 <XIcon className="size-4" />
                 Follow {X_HANDLE}
-              </GlowButton>
-              <GlowButton href="#archive" variant="ghost">
-                Browse the Archive
-                <ArrowUpRight className="size-4" />
               </GlowButton>
             </div>
           </div>

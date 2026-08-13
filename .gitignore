@@ -15,6 +15,9 @@ dist/
 .env
 .env.*
 !.env.example
+
+# local waitlist (Wave 0 signup) — use Upstash on Vercel
+.data/
 *.pem
 *.key
 credentials*.json

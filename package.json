@@ -6,14 +6,29 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "contracts:compile": "node scripts/compile-contracts.mjs",
+    "contracts:deploy": "node scripts/deploy.mjs",
+    "contracts:deploy:testnet": "DEPLOY_NETWORK=testnet node scripts/deploy.mjs",
+    "contracts:deploy:mainnet": "DEPLOY_NETWORK=mainnet node scripts/deploy.mjs",
+    "contracts:open-mint": "node scripts/admin-open-mint.mjs",
+    "contracts:allowlist": "node scripts/admin-allowlist.mjs",
+    "contracts:upsert-house": "node scripts/admin-upsert-house.mjs",
+    "contracts:set-base-uri": "node scripts/admin-set-base-uri.mjs",
+    "waitlist:export": "node scripts/export-waitlist.mjs",
+    "waitlist:sync": "node scripts/sync-waitlist.mjs",
+    "db:generate": "drizzle-kit generate",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",
+    "@neondatabase/serverless": "^1.1.0",
     "@tanstack/react-query": "^5.101.4",
     "@vercel/analytics": "1.6.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "drizzle-orm": "^0.45.2",
     "lucide-react": "^1.16.0",
     "motion": "^13.1.0",
     "next": "16.3.0",
@@ -30,9 +45,14 @@
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/ws": "^8.18.1",
+    "dotenv": "^16.6.1",
+    "drizzle-kit": "^0.31.10",
     "postcss": "^8.5",
+    "solc": "^0.8.28",
     "tailwindcss": "^4.3.3",
-    "typescript": "5.7.3"
+    "typescript": "5.7.3",
+    "ws": "^8.21.3"
   },
   "pnpm": {
     "overrides": {

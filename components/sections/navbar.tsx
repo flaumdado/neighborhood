@@ -6,12 +6,12 @@ import { useState } from 'react'
 import { cn } from '@/lib/utils'
 import { X_URL, XIcon } from '@/lib/socials'
 import { WalletBalance, WalletButton } from '@/components/wallet-button'
+import { NetworkBadge } from '@/components/network-badge'
 
 const links = [
-  { label: 'Archive', href: '#archive' },
-  { label: '$NBR', href: '#tokenomics' },
-  { label: 'DAO', href: '#dao' },
-  { label: 'Ronte', href: '#ronte' },
+  { label: 'Wave 0', href: '/#wave0' },
+  { label: 'Houses', href: '/inventory' },
+  { label: 'Paper', href: '/whitepaper' },
 ]
 
 export function Navbar() {
@@ -38,9 +38,12 @@ export function Navbar() {
             : 'bg-background/80 shadow-[5px_5px_0_0_#ff4ecd]',
         )}
       >
-        <a href="#top" className="font-display text-base uppercase tracking-wide" aria-label="Neighborhood home">
-          Neighborhood
-        </a>
+        <div className="flex items-center gap-2">
+          <a href="/" className="font-display text-base uppercase tracking-wide" aria-label="Neighborhood home">
+            Neighborhood
+          </a>
+          <NetworkBadge />
+        </div>
 
         <div className="hidden items-center gap-1 md:flex">
           {links.map((link) => (
@@ -100,6 +103,7 @@ export function Navbar() {
                 </a>
               ))}
               <div className="mt-3 flex flex-col gap-2">
+                <WalletBalance className="!inline-flex w-full justify-center" />
                 <WalletButton className="w-full [&_button]:w-full" />
                 <a
                   href={X_URL}

@@ -4,9 +4,7 @@ import { motion, useScroll, useTransform } from 'motion/react'
 import { useRef } from 'react'
 import { GlowButton } from '@/components/kit/glow-button'
 import { MemeNFTCard } from '@/components/meme-nft-card'
-import { ConnectCta } from '@/components/wallet-button'
 import { memes } from '@/lib/data'
-import { X_URL, XIcon } from '@/lib/socials'
 
 const floating = [
   { meme: memes[0], className: 'left-[1%] top-[12%] w-40 sm:w-48 -rotate-6', delay: 0.2, drift: [-14, 14] },
@@ -72,7 +70,7 @@ export function Hero() {
           transition={{ duration: 0.5 }}
           className="mb-6 inline-block border-[3px] border-foreground bg-lime px-3 py-1 font-mono text-xs font-bold uppercase tracking-widest text-background"
         >
-          Robinhood Chain · live rails
+          Robinhood Chain · Wave 0 open for waitlist
         </motion.p>
 
         <motion.p
@@ -105,9 +103,8 @@ export function Hero() {
           transition={{ delay: 0.45, duration: 0.6 }}
           className="mt-7 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
         >
-          Internet culture, hashed and housed. Preview the archive now — mints, Ronte checks, and{' '}
-          <span className="font-mono font-bold text-lime">$NBR</span> utility drop with the launch.
-          Numbers TBA. Vibes permanent.
+          Internet culture, hashed and housed. Join the Wave 0 waitlist, then claim relics into your
+          cabinet when mint opens.
         </motion.p>
 
         <motion.div
@@ -116,28 +113,10 @@ export function Hero() {
           transition={{ delay: 0.6, duration: 0.6 }}
           className="mt-9 flex flex-col items-center gap-4 sm:flex-row"
         >
-          <ConnectCta />
-          <GlowButton href={X_URL} external variant="ghost">
-            <XIcon className="size-4" />
-            Follow on X
+          <GlowButton href="/#wave0">Join Wave 0</GlowButton>
+          <GlowButton href="/inventory" variant="ghost">
+            Houses & cabinet
           </GlowButton>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.85 }}
-          className="mt-12 flex flex-wrap items-center justify-center gap-3 font-mono text-[11px] font-bold uppercase tracking-wider"
-        >
-          <span className="border-[3px] border-foreground bg-card px-3 py-1.5">
-            Chain <span className="text-lime">Robinhood</span>
-          </span>
-          <span className="border-[3px] border-foreground bg-card px-3 py-1.5">
-            Archive <span className="text-hot">preview</span>
-          </span>
-          <span className="border-[3px] border-foreground bg-card px-3 py-1.5">
-            $NBR <span className="text-cyan">TBA</span>
-          </span>
         </motion.div>
       </motion.div>
     </section>

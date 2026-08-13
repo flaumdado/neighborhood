@@ -1,0 +1,8 @@
+[
+  { "id": "nyan", "supplyCap": 80, "maxPerWallet": 1 },
+  { "id": "doge", "supplyCap": 80, "maxPerWallet": 1 },
+  { "id": "chad", "supplyCap": 100, "maxPerWallet": 1 },
+  { "id": "wojak", "supplyCap": 100, "maxPerWallet": 1 },
+  { "id": "pepe", "supplyCap": 120, "maxPerWallet": 1 },
+  { "id": "gm", "supplyCap": 150, "maxPerWallet": 2 }
+]
