@@ -1,10 +1,10 @@
 'use client'
 
 import { motion, useScroll, useTransform } from 'motion/react'
-import { ArrowUpRight } from 'lucide-react'
 import { useRef } from 'react'
 import { GlowButton } from '@/components/kit/glow-button'
 import { MemeNFTCard } from '@/components/meme-nft-card'
+import { ConnectCta } from '@/components/wallet-button'
 import { memes } from '@/lib/data'
 import { X_URL, XIcon } from '@/lib/socials'
 
@@ -72,7 +72,7 @@ export function Hero() {
           transition={{ duration: 0.5 }}
           className="mb-6 inline-block border-[3px] border-foreground bg-lime px-3 py-1 font-mono text-xs font-bold uppercase tracking-widest text-background"
         >
-          Robinhood Chain · coming soon
+          Robinhood Chain · live rails
         </motion.p>
 
         <motion.p
@@ -116,13 +116,10 @@ export function Hero() {
           transition={{ delay: 0.6, duration: 0.6 }}
           className="mt-9 flex flex-col items-center gap-4 sm:flex-row"
         >
-          <GlowButton href={X_URL} external>
+          <ConnectCta />
+          <GlowButton href={X_URL} external variant="ghost">
             <XIcon className="size-4" />
             Follow on X
-          </GlowButton>
-          <GlowButton href="#archive" variant="ghost">
-            Loot the Archive
-            <ArrowUpRight className="size-4" />
           </GlowButton>
         </motion.div>
 

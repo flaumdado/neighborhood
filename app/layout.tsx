@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Archivo_Black, Space_Grotesk, Space_Mono } from 'next/font/google'
+import { WalletProviders } from '@/components/wallet-providers'
 import './globals.css'
 
 const spaceGrotesk = Space_Grotesk({
@@ -92,8 +93,10 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${archivoBlack.variable} ${spaceMono.variable} bg-background`}
     >
       <body className="font-sans antialiased">
-        {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        <WalletProviders>
+          {children}
+          {process.env.NODE_ENV === 'production' && <Analytics />}
+        </WalletProviders>
       </body>
     </html>
   )

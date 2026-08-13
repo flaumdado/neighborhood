@@ -3,9 +3,9 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { Menu, X } from 'lucide-react'
 import { useState } from 'react'
-import { GlowButton } from '@/components/kit/glow-button'
 import { cn } from '@/lib/utils'
 import { X_URL, XIcon } from '@/lib/socials'
+import { WalletBalance, WalletButton } from '@/components/wallet-button'
 
 const links = [
   { label: 'Archive', href: '#archive' },
@@ -55,12 +55,19 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-2">
+          <WalletBalance />
           <div className="hidden sm:block">
-            <GlowButton href={X_URL} external className="px-4 py-2 text-xs">
-              <XIcon className="size-3.5" />
-              Follow
-            </GlowButton>
+            <WalletButton />
           </div>
+          <a
+            href={X_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Neighborhood on X"
+            className="hidden size-9 items-center justify-center border-[3px] border-foreground bg-card text-foreground shadow-[3px_3px_0_0_#39e0ff] md:inline-flex"
+          >
+            <XIcon className="size-3.5" />
+          </a>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -92,11 +99,18 @@ export function Navbar() {
                   {link.label}
                 </a>
               ))}
-              <div className="mt-2">
-                <GlowButton href={X_URL} external className="w-full">
+              <div className="mt-3 flex flex-col gap-2">
+                <WalletButton className="w-full [&_button]:w-full" />
+                <a
+                  href={X_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                  className="inline-flex w-full items-center justify-center gap-2 border-[3px] border-foreground bg-card px-4 py-2 font-display text-xs uppercase tracking-wide"
+                >
                   <XIcon className="size-4" />
                   Follow on X
-                </GlowButton>
+                </a>
               </div>
             </div>
           </motion.div>
