@@ -1,0 +1,16 @@
+{
+  "id": "chad",
+  "mediaPath": "/memes/chad-block.png",
+  "contentHash": "0x1d6b8db9d501b1b10e6b79a6b73bf22e03071b7cbddc53f643ef7f54e8204d8c",
+  "ronteStatus": "draft",
+  "attestedAt": null,
+  "evidence": [
+    {
+      "url": "https://knowyourmeme.com/memes/chad-thundercock",
+      "note": "KYM lineage used as earliest-known reference for Chad archetype.",
+      "date": "2017-01-01",
+      "kind": "kym"
+    }
+  ],
+  "disclaimer": "Neighborhood attests curated lineage and evidence transparency, not legal authorship certainty."
+}

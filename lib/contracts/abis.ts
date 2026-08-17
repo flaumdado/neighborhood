@@ -28,6 +28,11 @@ export const relicNftAbi = [
   },
   {
     "inputs": [],
+    "name": "HouseNotAttested",
+    "type": "error"
+  },
+  {
+    "inputs": [],
     "name": "HouseNotMintable",
     "type": "error"
   },
@@ -128,6 +133,31 @@ export const relicNftAbi = [
       }
     ],
     "name": "ApprovalForAll",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "houseId",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "contentHash",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint8",
+        "name": "ronteStatus",
+        "type": "uint8"
+      }
+    ],
+    "name": "HouseAttested",
     "type": "event"
   },
   {
@@ -263,6 +293,24 @@ export const relicNftAbi = [
   {
     "inputs": [
       {
+        "internalType": "bytes32",
+        "name": "houseId",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "contentHash",
+        "type": "bytes32"
+      }
+    ],
+    "name": "attestHouse",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
         "internalType": "address",
         "name": "account",
         "type": "address"
@@ -335,6 +383,16 @@ export const relicNftAbi = [
         "internalType": "bool",
         "name": "mintOpen",
         "type": "bool"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "contentHash",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "uint8",
+        "name": "ronteStatus",
+        "type": "uint8"
       },
       {
         "internalType": "uint32",

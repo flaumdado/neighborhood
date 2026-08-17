@@ -1,0 +1,22 @@
+{
+  "id": "pepe",
+  "mediaPath": "/memes/pepe-classic.png",
+  "contentHash": "0xe81f65613fe033e2976961b22e06b2fd6180c7d3228ae62538ea702157a6e4f5",
+  "ronteStatus": "draft",
+  "attestedAt": null,
+  "evidence": [
+    {
+      "url": "https://knowyourmeme.com/memes/pepe-the-frog",
+      "note": "KYM lineage and spread chronology.",
+      "date": "2015-01-01",
+      "kind": "kym"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Pepe_the_Frog",
+      "note": "Background reference for original comic context.",
+      "date": "2005-01-01",
+      "kind": "archive"
+    }
+  ],
+  "disclaimer": "Neighborhood attests curated lineage and evidence transparency, not legal authorship certainty."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "nyan",
+  "mediaPath": "/memes/nyan-relic.png",
+  "contentHash": "0xcc61e51d1c913decaaa3ebdc7106f420175a3fbdf929083bcf46a1cbfe8adf90",
+  "ronteStatus": "draft",
+  "attestedAt": null,
+  "evidence": [
+    {
+      "url": "https://knowyourmeme.com/memes/nyan-cat",
+      "note": "KYM canonical timeline for Nyan Cat lineage.",
+      "date": "2011-04-05",
+      "kind": "kym"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Nyan_Cat",
+      "note": "General background reference for origin timeline.",
+      "date": "2011-04-05",
+      "kind": "archive"
+    }
+  ],
+  "disclaimer": "Neighborhood attests curated lineage and evidence transparency, not legal authorship certainty."
+}

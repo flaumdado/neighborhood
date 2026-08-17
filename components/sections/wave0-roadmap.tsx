@@ -5,6 +5,7 @@ import { JoinWaitlist } from '@/components/join-waitlist'
 import { GlowButton } from '@/components/kit/glow-button'
 import { Wave0WaitlistProvider } from '@/lib/waitlist/waitlist-context'
 import { IS_TESTNET } from '@/lib/chain'
+import { WAITLIST_OPEN } from '@/lib/waitlist/config'
 
 const steps = [
   {
@@ -52,7 +53,8 @@ export function Wave0Roadmap() {
             no $NBR gate yet. Later waves add new houses and token utility.
           </p>
           <p className="mt-2 font-mono text-xs font-bold uppercase text-cyan">
-            Live on {IS_TESTNET ? 'testnet' : 'mainnet'} · 100 waitlist spots
+            Live on {IS_TESTNET ? 'testnet' : 'mainnet'} ·{' '}
+            {WAITLIST_OPEN ? 'waitlist open' : 'houses settling provenance'}
           </p>
         </motion.div>
 

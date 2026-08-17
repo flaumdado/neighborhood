@@ -5,6 +5,9 @@ export const WAITLIST_CAP = Math.min(
   Math.max(1, Number(process.env.WAITLIST_CAP || 100) || 100),
 )
 
+export const WAITLIST_OPEN =
+  (process.env.NEXT_PUBLIC_WAITLIST_OPEN || '').toLowerCase() === 'true'
+
 export function getWaitlistNetwork(): WaitlistNetwork {
   return (process.env.NEXT_PUBLIC_CHAIN_ENV || 'testnet').toLowerCase() === 'mainnet'
     ? 'mainnet'

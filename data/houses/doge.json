@@ -1,0 +1,22 @@
+{
+  "id": "doge",
+  "mediaPath": "/memes/genesis-doge.png",
+  "contentHash": "0x33f510545c1256f4ee9d914ebe3057cd6fa9f4c3b8ce5277e8b95db82b42c809",
+  "ronteStatus": "draft",
+  "attestedAt": null,
+  "evidence": [
+    {
+      "url": "https://knowyourmeme.com/memes/doge",
+      "note": "KYM canonical timeline for Doge lineage.",
+      "date": "2013-06-01",
+      "kind": "kym"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Doge_(meme)",
+      "note": "Background reference for early circulation.",
+      "date": "2013-06-01",
+      "kind": "archive"
+    }
+  ],
+  "disclaimer": "Neighborhood attests curated lineage and evidence transparency, not legal authorship certainty."
+}

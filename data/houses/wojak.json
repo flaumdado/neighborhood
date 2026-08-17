@@ -1,0 +1,16 @@
+{
+  "id": "wojak",
+  "mediaPath": "/memes/wojak-stack.png",
+  "contentHash": "0x9061bdad9b01ef05b44164ecc70a209948ca40e36d1deb83de670a0755ce8bc3",
+  "ronteStatus": "draft",
+  "attestedAt": null,
+  "evidence": [
+    {
+      "url": "https://knowyourmeme.com/memes/wojak-feels-guy",
+      "note": "KYM lineage for Wojak / Feels Guy tree.",
+      "date": "2018-01-01",
+      "kind": "kym"
+    }
+  ],
+  "disclaimer": "Neighborhood attests curated lineage and evidence transparency, not legal authorship certainty."
+}

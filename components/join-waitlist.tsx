@@ -18,6 +18,7 @@ export function JoinWaitlist({ className }: { className?: string }) {
     switchToSiteChain,
     joined,
     full,
+    waitlistOpen,
   } = useWave0WaitlistContext()
 
   const count = status?.count ?? 0
@@ -42,14 +43,14 @@ export function JoinWaitlist({ className }: { className?: string }) {
           </p>
         </div>
         <p className="font-mono text-[11px] font-bold uppercase text-cyan">
-          {status ? `${count} / ${cap} spots` : '…'} · {network}
+          {waitlistOpen ? (status ? `${count} / ${cap} spots` : '…') : 'closed'} · {network}
         </p>
       </div>
 
       <div className="mt-4">
         <div className="mb-1 flex justify-between font-mono text-[10px] font-bold uppercase text-muted-foreground">
           <span>Progress</span>
-          <span>{remaining !== null ? `${remaining} left` : '—'}</span>
+          <span>{waitlistOpen ? (remaining !== null ? `${remaining} left` : '—') : 'relic settlement'}</span>
         </div>
         <div className="h-3 border-[2px] border-foreground bg-muted">
           <div
@@ -60,7 +61,11 @@ export function JoinWaitlist({ className }: { className?: string }) {
       </div>
 
       <div className="mt-4">
-        {loadError ? (
+        {!waitlistOpen ? (
+          <p className="border-[2px] border-foreground bg-muted px-3 py-2 font-mono text-xs font-bold uppercase text-muted-foreground">
+            Waitlist closed now. We reopen after house provenance attestation.
+          </p>
+        ) : loadError ? (
           <p className="font-mono text-xs text-hot">{loadError}</p>
         ) : !isConnected || !address ? (
           <p className="font-mono text-xs text-muted-foreground">Connect a wallet to join.</p>

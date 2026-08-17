@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useAccount, useChainId, useSignMessage, useSwitchChain } from 'wagmi'
 import { IS_TESTNET, robinhoodChain } from '@/lib/chain'
-import { waitlistMessage, type WaitlistNetwork } from '@/lib/waitlist/config'
+import { WAITLIST_OPEN, waitlistMessage, type WaitlistNetwork } from '@/lib/waitlist/config'
 
 export type WaitlistStatus = {
   network: string
@@ -27,6 +27,7 @@ export function useWave0Waitlist() {
   const onTarget = chainId === robinhoodChain.id
 
   const refresh = useCallback(async (addr?: string) => {
+    if (!WAITLIST_OPEN) return null
     const q = addr ? `?address=${encodeURIComponent(addr)}` : ''
     const res = await fetch(`/api/waitlist${q}`, { cache: 'no-store' })
     const data = (await res.json()) as WaitlistStatus & { error?: string }
@@ -40,12 +41,17 @@ export function useWave0Waitlist() {
   }, [])
 
   useEffect(() => {
+    if (!WAITLIST_OPEN) return
     void refresh(address)
     const t = setInterval(() => void refresh(address), 15_000)
     return () => clearInterval(t)
   }, [address, refresh])
 
   async function join() {
+    if (!WAITLIST_OPEN) {
+      setError('Waitlist is closed while houses are settling provenance.')
+      return false
+    }
     if (!address) {
       setError('Connect a wallet first')
       return false
@@ -100,5 +106,6 @@ export function useWave0Waitlist() {
     switchToSiteChain,
     joined: Boolean(status?.joined),
     full: status ? status.count >= status.cap : false,
+    waitlistOpen: WAITLIST_OPEN,
   }
 }

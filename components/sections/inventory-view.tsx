@@ -194,7 +194,7 @@ function HousesRoster({ canShowClaim }: { canShowClaim: boolean }) {
 }
 
 function WaitlistGate() {
-  const { joined, isConnected } = useWave0WaitlistContext()
+  const { joined, isConnected, waitlistOpen } = useWave0WaitlistContext()
 
   if (joined) {
     return (
@@ -208,11 +208,17 @@ function WaitlistGate() {
   return (
     <div id="waitlist" className="space-y-3">
       <p className="text-sm text-muted-foreground">
-        Not on the list yet? Join here or on the{' '}
-        <Link href="/#wave0" className="font-bold text-hot underline">
-          homepage Wave 0
-        </Link>{' '}
-        section.
+        {waitlistOpen ? (
+          <>
+            Not on the list yet? Join here or on the{' '}
+            <Link href="/#wave0" className="font-bold text-hot underline">
+              homepage Wave 0
+            </Link>{' '}
+            section.
+          </>
+        ) : (
+          'Waitlist opens after house provenance attestation is settled.'
+        )}
       </p>
       <JoinWaitlist />
     </div>
@@ -294,7 +300,7 @@ export function InventoryView() {
                 Houses <span className="text-cyan">roster</span>
               </h2>
               <p className="mb-5 text-sm text-muted-foreground">
-                Tap join on a card if you&apos;re not waitlisted. Claim when mint is open and synced.
+                Claim when mint is open, attested, and allowlist sync is complete.
               </p>
               <HousesRoster canShowClaim={isConnected} />
             </section>

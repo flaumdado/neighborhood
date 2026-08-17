@@ -17,6 +17,7 @@ contract RelicNFT {
     error NotOwner();
     error HouseMissing();
     error HouseNotMintable();
+    error HouseNotAttested();
     error NotAllowlisted();
     error SoldOut();
     error WalletCap();
@@ -27,6 +28,7 @@ contract RelicNFT {
     event Approval(address indexed owner, address indexed approved, uint256 indexed tokenId);
     event ApprovalForAll(address indexed owner, address indexed operator, bool approved);
     event HouseUpdated(bytes32 indexed houseId, bool keyed, bool mintOpen, uint32 supplyCap, uint32 maxPerWallet);
+    event HouseAttested(bytes32 indexed houseId, bytes32 contentHash, uint8 ronteStatus);
     event AllowlistUpdated(address indexed account, bool allowed);
     event RelicMinted(address indexed to, uint256 indexed tokenId, bytes32 indexed houseId, uint8 rarity);
 
@@ -47,6 +49,8 @@ contract RelicNFT {
         bool exists;
         bool keyed;
         bool mintOpen;
+        bytes32 contentHash;
+        uint8 ronteStatus; // 0 none, 1 pending, 2 attested
         uint32 supplyCap;
         uint32 minted;
         uint32 maxPerWallet;
@@ -107,11 +111,21 @@ contract RelicNFT {
         emit HouseUpdated(houseId, keyed, mintOpen, supplyCap, maxPerWallet);
     }
 
+    function attestHouse(bytes32 houseId, bytes32 contentHash) external onlyOwner {
+        if (contentHash == bytes32(0)) revert HouseNotAttested();
+        House storage h = houses[houseId];
+        if (!h.exists) revert HouseMissing();
+        h.contentHash = contentHash;
+        h.ronteStatus = 2;
+        emit HouseAttested(houseId, contentHash, 2);
+    }
+
     function mintWave0(bytes32 houseId, uint8 rarity) external {
         if (!allowlist[msg.sender]) revert NotAllowlisted();
         House storage h = houses[houseId];
         if (!h.exists) revert HouseMissing();
         if (!h.keyed || !h.mintOpen) revert HouseNotMintable();
+        if (h.ronteStatus != 2 || h.contentHash == bytes32(0)) revert HouseNotAttested();
         if (h.minted >= h.supplyCap) revert SoldOut();
         if (mintedPerWallet[houseId][msg.sender] >= h.maxPerWallet) revert WalletCap();
 

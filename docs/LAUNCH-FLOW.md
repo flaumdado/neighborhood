@@ -1,16 +1,14 @@
-# Launch flow (allowlist → houses → mint → token)
+# Launch flow (provenance → waitlist → mint)
 
 ## Product sequence
 
-1. **Deploy** RelicNFT (testnet first)
-2. **Neon DB** (`DATABASE_URL`) + `pnpm db:push` — Wave 0 waitlist table
-3. **Waitlist on `/inventory`** (cap 100, Robinhood chain + sign) — mint still closed
-4. **Export → on-chain allowlist** (`pnpm waitlist:export -- --add-cmd`)
-5. **Baseline houses** keyed, `mintOpen=false`
-6. Post / add houses over time
-7. **`contracts:open-mint`** — only on-chain allowlisted (from waitlist) can Claim
-8. Later: `$NBR` + public gated mint
-9. Keep adding houses with `contracts:upsert-house`
+1. **Compile + deploy** RelicNFT (testnet first; mint closed)
+2. **Settle houses** one by one (art → hash → dossier evidence → upsert → attest)
+3. **Neon DB** (`DATABASE_URL`) + `pnpm db:push` — Wave 0 waitlist table
+4. **Open waitlist UI** with `NEXT_PUBLIC_WAITLIST_OPEN=true`
+5. **Sync waitlist on-chain** (`pnpm waitlist:sync`)
+6. **Open mint** (`pnpm contracts:open-mint`) — only allowlisted wallets can claim from attested houses
+7. Later: `$NBR` + Wave 1/public flow
 
 ## Commands
 
@@ -18,29 +16,36 @@
 # 1) compile
 pnpm contracts:compile
 
-# 2) deploy testnet (houses KEYED, mint CLOSED)
+# 2) deploy testnet (mint CLOSED)
 #    .env: DEPLOYER_PRIVATE_KEY, ALLOWLIST_ADDRESSES
 pnpm contracts:deploy:testnet
 
 # quick test that skips the wait (optional):
 # MINT_OPEN_ON_DEPLOY=true pnpm contracts:deploy:testnet
 
-# 3) Neon waitlist (once):
+# 3) settle each house before any waitlist launch
+#    (you can run these house-by-house as relics are finalized)
+pnpm provenance:hash -- --house=nyan
+pnpm contracts:upsert-house -- --id=nyan --cap=80 --max=1
+pnpm contracts:attest-house -- --house=nyan
+
+# 4) Neon waitlist (once):
 #    DATABASE_URL=postgresql://...  in .env
 pnpm db:push
+# set NEXT_PUBLIC_WAITLIST_OPEN=true in deploy env
 # neighbors Join on /#wave0 (Neon). Then push ALL waitlisted wallets on-chain:
 pnpm waitlist:sync
-# (preferred — one command. Old way: waitlist:export -- --add-cmd then allowlist)
 
-# 4) open Wave 0 mint (all houses) or one
+# 5) open Wave 0 mint (all houses) or one
 pnpm contracts:open-mint
 pnpm contracts:open-mint -- --house=nyan
 
-# 5) add a new house later (mint closed unless --open)
+# 6) add a new house later (mint closed unless --open)
 # + art/name in lib/houses.ts + row in contracts/houses.seed.json
-pnpm contracts:upsert-house -- --id=newhouse --cap=80 --max=1
+pnpm provenance:hash -- --house=newhouse
+pnpm contracts:upsert-house -- --id=newhouse --cap=80 --max=1 --attest
 
-# 6) mainnet when testnet is good
+# 7) mainnet when testnet is good
 #    NEXT_PUBLIC_CHAIN_ENV=mainnet  (separate waitlist rows in Neon)
 #    set DATABASE_URL on Vercel
 pnpm contracts:deploy:mainnet
@@ -51,8 +56,8 @@ pnpm contracts:deploy:mainnet
 | Step | Who can | Who cannot |
 |------|---------|------------|
 | Connect wallet | Anyone | — |
-| Join waitlist | Wallet on Robinhood chain (testnet/mainnet matching site) | Wrong chain / list full |
-| Claim after `open-mint` | On-chain allowlist (exported from waitlist) | Not waitlisted / not synced |
+| Join waitlist | Wallet on Robinhood chain (when `NEXT_PUBLIC_WAITLIST_OPEN=true`) | Waitlist closed / wrong chain / list full |
+| Claim after `open-mint` | On-chain allowlist **and** attested house | Not synced / house not attested |
 
 
 ## NFT image in MetaMask / wallets

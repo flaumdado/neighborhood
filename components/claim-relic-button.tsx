@@ -28,6 +28,8 @@ type OnChainHouse = {
   exists: boolean
   keyed: boolean
   mintOpen: boolean
+  contentHash: `0x${string}`
+  ronteStatus: number
   supplyCap: number
   minted: number
   maxPerWallet: number
@@ -40,9 +42,11 @@ function parseHouse(data: unknown): OnChainHouse | null {
       exists: Boolean(data[0]),
       keyed: Boolean(data[1]),
       mintOpen: Boolean(data[2]),
-      supplyCap: Number(data[3]),
-      minted: Number(data[4]),
-      maxPerWallet: Number(data[5]),
+      contentHash: String(data[3]) as `0x${string}`,
+      ronteStatus: Number(data[4]),
+      supplyCap: Number(data[5]),
+      minted: Number(data[6]),
+      maxPerWallet: Number(data[7]),
     }
   }
   const d = data as Record<string, unknown>
@@ -50,6 +54,8 @@ function parseHouse(data: unknown): OnChainHouse | null {
     exists: Boolean(d.exists),
     keyed: Boolean(d.keyed),
     mintOpen: Boolean(d.mintOpen),
+    contentHash: String(d.contentHash || '0x0') as `0x${string}`,
+    ronteStatus: Number(d.ronteStatus || 0),
     supplyCap: Number(d.supplyCap),
     minted: Number(d.minted),
     maxPerWallet: Number(d.maxPerWallet),
@@ -69,6 +75,7 @@ export function ClaimRelicButton({ house, className }: { house: House; className
     error: joinError,
     join,
     full,
+    waitlistOpen,
   } = useWave0WaitlistContext()
   const waitlistReady = status !== null
 
@@ -121,7 +128,12 @@ export function ClaimRelicButton({ house, className }: { house: House; className
   const onChainAllowlisted = allowed === true
   const notOnWaitlist = waitlistReady && !waitlisted && allowed !== true
   const waitlistedPendingSync = waitlisted && allowed === false
-  const mintClosed = onChain && (!onChain.mintOpen || !onChain.keyed)
+  const attested =
+    onChain &&
+    onChain.ronteStatus === 2 &&
+    onChain.contentHash !== '0x' &&
+    onChain.contentHash !== '0x0000000000000000000000000000000000000000000000000000000000000000'
+  const mintClosed = onChain && (!onChain.mintOpen || !onChain.keyed || !attested)
   const soldOut = onChain && onChain.minted >= onChain.supplyCap
   const canMint = onChainAllowlisted && !mintClosed && !soldOut && !hitWalletCap && !busy
 
@@ -134,13 +146,22 @@ export function ClaimRelicButton({ house, className }: { house: House; className
     label = 'Checking list…'
     mode = 'disabled'
   } else if (notOnWaitlist) {
-    label = full ? 'Waitlist full' : joining ? 'Joining…' : 'Join Wave 0 waitlist'
-    mode = full ? 'disabled' : 'join'
+    label = !waitlistOpen
+      ? 'Waitlist closed'
+      : full
+        ? 'Waitlist full'
+        : joining
+          ? 'Joining…'
+          : 'Join Wave 0 waitlist'
+    mode = !waitlistOpen || full ? 'disabled' : 'join'
   } else if (waitlistedPendingSync) {
     label = 'Waitlisted · sync pending'
     mode = 'disabled'
   } else if (!onChainAllowlisted) {
     label = 'Not on Wave 0'
+    mode = 'disabled'
+  } else if (onChain && !attested) {
+    label = 'House not attested'
     mode = 'disabled'
   } else if (mintClosed) {
     label = 'Mint closed'

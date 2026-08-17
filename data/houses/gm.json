@@ -1,0 +1,16 @@
+{
+  "id": "gm",
+  "mediaPath": "/memes/gm-sun.png",
+  "contentHash": "0x7854cfd3f88d06ab9b2be229efe3036e79aff0a0b9a2a5f186b18f010740c9b2",
+  "ronteStatus": "draft",
+  "attestedAt": null,
+  "evidence": [
+    {
+      "url": "https://knowyourmeme.com/memes/gm-good-morning",
+      "note": "KYM context for GM culture as a crypto-native meme lineage.",
+      "date": "2021-01-01",
+      "kind": "kym"
+    }
+  ],
+  "disclaimer": "Neighborhood attests curated lineage and evidence transparency, not legal authorship certainty."
+}
