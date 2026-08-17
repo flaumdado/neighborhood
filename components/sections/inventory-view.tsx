@@ -247,7 +247,9 @@ export function InventoryView() {
               Houses & <span className="text-lime">shelf</span>
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Claim relics from open houses. Your mints show on the shelf below.
+              {IS_TESTNET
+                ? 'Claim relics from open houses. Your mints show on the shelf below.'
+                : 'Mainnet inventory is intentionally empty while houses are being settled.'}
             </p>
             {IS_TESTNET ? (
               <p className="mt-3 font-mono text-[11px] text-cyan">
@@ -284,37 +286,47 @@ export function InventoryView() {
             ) : null}
           </header>
 
-          <div className="space-y-12">
-            <section>
-              <WaitlistGate />
-            </section>
+          {IS_TESTNET ? (
+            <div className="space-y-12">
+              <section>
+                <WaitlistGate />
+              </section>
 
-            <section id="houses">
-              <h2 className="font-display text-stamp mb-2 text-2xl uppercase">
-                Houses <span className="text-cyan">roster</span>
-              </h2>
-              <p className="mb-5 text-sm text-muted-foreground">
-                Tap join on a card if you&apos;re not waitlisted. Claim when mint is open and synced.
-              </p>
-              <HousesRoster canShowClaim={isConnected} />
-            </section>
+              <section id="houses">
+                <h2 className="font-display text-stamp mb-2 text-2xl uppercase">
+                  Houses <span className="text-cyan">roster</span>
+                </h2>
+                <p className="mb-5 text-sm text-muted-foreground">
+                  Tap join on a card if you&apos;re not waitlisted. Claim when mint is open and synced.
+                </p>
+                <HousesRoster canShowClaim={isConnected} />
+              </section>
 
-            <section id="shelf">
-              <h2 className="font-display text-stamp mb-4 text-2xl uppercase">
-                Your <span className="text-lime">shelf</span>
-              </h2>
-              {isConnected && address ? (
-                <OwnedRelics address={address} />
-              ) : (
-                <div className="border-[3px] border-foreground bg-background px-6 py-8 text-center shadow-[5px_5px_0_0_#ff4ecd]">
-                  <p className="font-display text-xl uppercase">Connect to see your shelf</p>
-                  <div className="mt-5 flex justify-center">
-                    <ConnectCta redirectTo={null} />
+              <section id="shelf">
+                <h2 className="font-display text-stamp mb-4 text-2xl uppercase">
+                  Your <span className="text-lime">shelf</span>
+                </h2>
+                {isConnected && address ? (
+                  <OwnedRelics address={address} />
+                ) : (
+                  <div className="border-[3px] border-foreground bg-background px-6 py-8 text-center shadow-[5px_5px_0_0_#ff4ecd]">
+                    <p className="font-display text-xl uppercase">Connect to see your shelf</p>
+                    <div className="mt-5 flex justify-center">
+                      <ConnectCta redirectTo={null} />
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
+              </section>
+            </div>
+          ) : (
+            <section className="border-[3px] border-foreground bg-card px-6 py-10 text-center shadow-[6px_6px_0_0_#09060d]">
+              <p className="font-display text-2xl uppercase text-muted-foreground">Inventory is empty</p>
+              <p className="mx-auto mt-3 max-w-xl text-sm text-muted-foreground">
+                No meme houses are published on mainnet yet. We are settling provenance and will open
+                inventory after launch.
+              </p>
             </section>
-          </div>
+          )}
         </div>
       </main>
     </Wave0WaitlistProvider>
