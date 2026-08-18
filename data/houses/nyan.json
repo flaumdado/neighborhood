@@ -2,8 +2,9 @@
   "id": "nyan",
   "mediaPath": "/memes/nyan-relic.png",
   "contentHash": "0xcc61e51d1c913decaaa3ebdc7106f420175a3fbdf929083bcf46a1cbfe8adf90",
-  "ronteStatus": "draft",
-  "attestedAt": null,
+  "ronteStatus": "attested",
+  "attestedAt": "2026-08-18T13:06:40.558Z",
+  "attestTx": "0xfbf733a8fac577c1cf94e760302b40acc8f0b4251519cb752bb148c1feba8d6a",
   "evidence": [
     {
       "url": "https://knowyourmeme.com/memes/nyan-cat",

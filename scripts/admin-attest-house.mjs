@@ -66,6 +66,7 @@ for (const file of targets) {
 
   dossier.ronteStatus = 'attested'
   dossier.attestedAt = new Date().toISOString()
+  dossier.attestTx = tx
   fs.writeFileSync(full, `${JSON.stringify(dossier, null, 2)}\n`, 'utf8')
 }
 

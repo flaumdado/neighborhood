@@ -88,6 +88,14 @@ export async function GET(
       supplyCap: state.supplyCap,
       minted: state.minted,
       maxPerWallet: state.maxPerWallet,
+      contract: relic,
+      attestTx: provenance.attestTx ?? null,
+      explorer: {
+        contract: `${robinhoodChain.blockExplorers?.default.url}/address/${relic}`,
+        attestTx: provenance.attestTx
+          ? `${robinhoodChain.blockExplorers?.default.url}/tx/${provenance.attestTx}`
+          : null,
+      },
     },
     network: IS_TESTNET ? 'testnet' : 'mainnet',
   })

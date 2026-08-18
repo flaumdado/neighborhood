@@ -20,6 +20,7 @@ export type HouseProvenance = {
   contentHash: string
   ronteStatus: RonteStatus
   attestedAt: string | null
+  attestTx?: string | null
   evidence: EvidenceItem[]
   disclaimer: string
 }
