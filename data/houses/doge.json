@@ -2,21 +2,28 @@
   "id": "doge",
   "mediaPath": "/memes/genesis-doge.png",
   "contentHash": "0x33f510545c1256f4ee9d914ebe3057cd6fa9f4c3b8ce5277e8b95db82b42c809",
-  "ronteStatus": "draft",
-  "attestedAt": null,
+  "ronteStatus": "attested",
+  "attestedAt": "2026-08-18T18:28:34.899Z",
   "evidence": [
     {
       "url": "https://knowyourmeme.com/memes/doge",
-      "note": "KYM canonical timeline for Doge lineage.",
-      "date": "2013-06-01",
+      "note": "Canonical public timeline for Doge: Kabosu source photos (2010) and the 2013 Comic Sans breakout.",
+      "date": "2013-11-01",
       "kind": "kym"
     },
     {
+      "url": "https://web.archive.org/web/2014/http://kabochan.blog.jp/archives/9733755.html",
+      "note": "Archived copy of Atsuko Sato’s 13 Feb 2010 Kabosu blog post with the original side-eye photo.",
+      "date": "2010-02-13",
+      "kind": "archive"
+    },
+    {
       "url": "https://en.wikipedia.org/wiki/Doge_(meme)",
-      "note": "Background reference for early circulation.",
-      "date": "2013-06-01",
+      "note": "Background reference for 2013 circulation (Reddit, Tumblr, Shiba Confessions) after Nyan.",
+      "date": "2013-12-01",
       "kind": "archive"
     }
   ],
-  "disclaimer": "Neighborhood attests curated lineage and evidence transparency, not legal authorship certainty."
+  "disclaimer": "Neighborhood attests curated lineage and evidence transparency, not legal authorship certainty.",
+  "attestTx": "0x9eb839344047a8378117de5c96e07b4e61ab27b959fdad3836e6cbd80dcb20e1"
 }
