@@ -2,13 +2,14 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useAccount, useChainId, useReadContract } from 'wagmi'
+import { useAccount, useChainId, useReadContract, useReadContracts } from 'wagmi'
 import { ArrowLeft } from 'lucide-react'
 import { Navbar } from '@/components/sections/navbar'
 import { WalletButton, ConnectCta, WalletBalance } from '@/components/wallet-button'
 import { JoinWaitlist } from '@/components/join-waitlist'
 import { ClaimRelicButton } from '@/components/claim-relic-button'
-import { houses } from '@/lib/houses'
+import { houses, type House } from '@/lib/houses'
+import { getHouseProvenance, shortHash } from '@/lib/provenance'
 import { getRelicNftAddress } from '@/lib/relics'
 import { houseIdBytes, indexToRarity } from '@/lib/relic-ids'
 import { IS_TESTNET, TESTNET_FAUCET_URL, robinhoodChain, shortenAddress } from '@/lib/chain'
@@ -151,44 +152,178 @@ function OwnedRelics({ address }: { address: `0x${string}` }) {
   )
 }
 
+function parseHouseState(data: unknown) {
+  if (!data) return null
+  if (Array.isArray(data)) {
+    return {
+      contentHash: String(data[3] || ''),
+      ronteStatus: Number(data[4]),
+    }
+  }
+  const d = data as Record<string, unknown>
+  return {
+    contentHash: String(d.contentHash || ''),
+    ronteStatus: Number(d.ronteStatus || 0),
+  }
+}
+
+function isAttested(data: unknown) {
+  return parseHouseState(data)?.ronteStatus === 2
+}
+
+function HouseCard({
+  house,
+  chainData,
+  canShowClaim,
+  contract,
+}: {
+  house: House
+  chainData: unknown
+  canShowClaim: boolean
+  contract: `0x${string}`
+}) {
+  const provenance = getHouseProvenance(house.id)
+  const parsed = parseHouseState(chainData)
+  const explorer = robinhoodChain.blockExplorers?.default.url
+  const chainHash = parsed?.contentHash || ''
+  const zeroHash = /^0x0+$/.test(chainHash)
+  const hashMatch =
+    Boolean(chainHash) &&
+    !zeroHash &&
+    Boolean(provenance?.contentHash) &&
+    chainHash.toLowerCase() === provenance?.contentHash.toLowerCase()
+  const attestTx = provenance?.attestTx
+  const contractUrl = explorer ? `${explorer}/address/${contract}` : null
+  const attestUrl = explorer && attestTx ? `${explorer}/tx/${attestTx}` : null
+
+  return (
+    <div className="border-[3px] border-foreground bg-card p-3 shadow-[4px_4px_0_0_#09060d]">
+      <div className="relative aspect-square overflow-hidden border-[3px] border-foreground bg-black">
+        <Image src={house.image} alt={house.name} fill className="object-cover" sizes="200px" />
+        <span className="absolute left-2 top-2 border-[2px] border-foreground bg-lime px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-background">
+          Attested
+        </span>
+      </div>
+      <div className="mt-3">
+        <p className="font-display text-sm uppercase leading-none">{house.ticker}</p>
+        <p className="mt-1 font-mono text-[10px] text-muted-foreground">{house.blurb}</p>
+        <p className="mt-1 font-mono text-[10px] text-muted-foreground">
+          {house.year} · cap {house.supplyCap} · max {house.maxPerWallet}/wallet
+        </p>
+      </div>
+
+      <div className="mt-3 space-y-2 border-[2px] border-foreground/30 bg-background/60 p-2">
+        <p className="font-mono text-[10px] font-bold uppercase text-lime">Ronte receipt</p>
+        <p className="font-mono text-[10px] text-muted-foreground">
+          On-chain hash{' '}
+          <span className="text-foreground" title={chainHash}>
+            {chainHash && !zeroHash ? shortHash(chainHash, 6) : '—'}
+          </span>
+          {hashMatch ? ' · matches dossier' : ''}
+        </p>
+        <div className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-[10px] font-bold uppercase">
+          {attestUrl ? (
+            <a href={attestUrl} target="_blank" rel="noopener noreferrer" className="text-hot underline">
+              Attest tx
+            </a>
+          ) : null}
+          {contractUrl ? (
+            <a href={contractUrl} target="_blank" rel="noopener noreferrer" className="text-cyan underline">
+              Contract
+            </a>
+          ) : null}
+          <a href={`/api/house/${house.id}`} target="_blank" rel="noopener noreferrer" className="text-lime underline">
+            Dossier JSON
+          </a>
+        </div>
+        {provenance?.evidence?.length ? (
+          <div className="space-y-1">
+            <p className="font-mono text-[10px] font-bold uppercase text-muted-foreground">Evidence</p>
+            {provenance.evidence.map((item) => (
+              <a
+                key={item.url}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block font-mono text-[10px] text-cyan underline"
+              >
+                {item.kind} · {item.date}
+              </a>
+            ))}
+          </div>
+        ) : null}
+        <p className="font-mono text-[9px] leading-snug text-muted-foreground">
+          {provenance?.disclaimer ||
+            'Attestation of curated lineage, not legal authorship proof.'}
+        </p>
+      </div>
+
+      <div className="mt-3">
+        {canShowClaim ? (
+          <ClaimRelicButton house={house} />
+        ) : (
+          <Link
+            href="/#wave0"
+            className="block border-[2px] border-dashed border-foreground/30 px-2 py-2 text-center font-mono text-[10px] font-bold uppercase text-muted-foreground hover:border-hot hover:text-hot"
+          >
+            Join Wave 0 first
+          </Link>
+        )}
+      </div>
+    </div>
+  )
+}
+
 function HousesRoster({ canShowClaim }: { canShowClaim: boolean }) {
+  const relic = getRelicNftAddress()
+  const { data, isLoading } = useReadContracts({
+    contracts: houses.map((house) => ({
+      address: relic ?? undefined,
+      abi: relicNftAbi,
+      functionName: 'houses' as const,
+      args: [houseIdBytes(house.id)],
+      chainId: robinhoodChain.id,
+    })),
+    query: { enabled: Boolean(relic) },
+  })
+
+  const published = houses.filter((_, i) => isAttested(data?.[i]?.result))
+
+  if (!relic) {
+    return (
+      <p className="font-mono text-sm text-muted-foreground">Relic contract not linked yet.</p>
+    )
+  }
+
+  if (isLoading) {
+    return <p className="font-mono text-sm text-muted-foreground">Checking attested houses…</p>
+  }
+
+  if (published.length === 0) {
+    return (
+      <div className="border-[3px] border-dashed border-foreground/40 bg-card/50 px-6 py-8 text-center">
+        <p className="font-display text-lg uppercase text-muted-foreground">No houses published yet</p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          A house appears here only after on-chain attestation.
+        </p>
+      </div>
+    )
+  }
+
   return (
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {houses.map((house) => (
-        <div
-          key={house.id}
-          className="border-[3px] border-foreground bg-card p-3 shadow-[4px_4px_0_0_#09060d]"
-        >
-          <div className="relative aspect-square overflow-hidden border-[3px] border-foreground bg-black">
-            <Image
-              src={house.image}
-              alt={house.name}
-              fill
-              className="object-cover"
-              sizes="200px"
-            />
-          </div>
-          <div className="mt-3">
-            <p className="font-display text-sm uppercase leading-none">{house.ticker}</p>
-            <p className="mt-1 font-mono text-[10px] text-muted-foreground">{house.blurb}</p>
-            <p className="mt-1 font-mono text-[10px] text-muted-foreground">
-              {house.year} · cap {house.supplyCap} · max {house.maxPerWallet}/wallet
-            </p>
-          </div>
-          <div className="mt-3">
-            {canShowClaim ? (
-              <ClaimRelicButton house={house} />
-            ) : (
-              <Link
-                href="/#wave0"
-                className="block border-[2px] border-dashed border-foreground/30 px-2 py-2 text-center font-mono text-[10px] font-bold uppercase text-muted-foreground hover:border-hot hover:text-hot"
-              >
-                Join Wave 0 first
-              </Link>
-            )}
-          </div>
-        </div>
-      ))}
+      {houses.map((house, i) => {
+        if (!isAttested(data?.[i]?.result)) return null
+        return (
+          <HouseCard
+            key={house.id}
+            house={house}
+            chainData={data?.[i]?.result}
+            canShowClaim={canShowClaim}
+            contract={relic}
+          />
+        )
+      })}
     </div>
   )
 }
@@ -253,9 +388,7 @@ export function InventoryView() {
               Houses & <span className="text-lime">shelf</span>
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              {IS_TESTNET
-                ? 'Claim relics from open houses. Your mints show on the shelf below.'
-                : 'Mainnet inventory is intentionally empty while houses are being settled.'}
+              Browse houses anytime. Claim is available only after a house is attested and mint is open.
             </p>
             {IS_TESTNET ? (
               <p className="mt-3 font-mono text-[11px] text-cyan">
@@ -292,47 +425,39 @@ export function InventoryView() {
             ) : null}
           </header>
 
-          {IS_TESTNET ? (
-            <div className="space-y-12">
-              <section>
-                <WaitlistGate />
-              </section>
-
-              <section id="houses">
-                <h2 className="font-display text-stamp mb-2 text-2xl uppercase">
-                  Houses <span className="text-cyan">roster</span>
-                </h2>
-                <p className="mb-5 text-sm text-muted-foreground">
-                  Claim when mint is open, attested, and allowlist sync is complete.
-                </p>
-                <HousesRoster canShowClaim={isConnected} />
-              </section>
-
-              <section id="shelf">
-                <h2 className="font-display text-stamp mb-4 text-2xl uppercase">
-                  Your <span className="text-lime">shelf</span>
-                </h2>
-                {isConnected && address ? (
-                  <OwnedRelics address={address} />
-                ) : (
-                  <div className="border-[3px] border-foreground bg-background px-6 py-8 text-center shadow-[5px_5px_0_0_#ff4ecd]">
-                    <p className="font-display text-xl uppercase">Connect to see your shelf</p>
-                    <div className="mt-5 flex justify-center">
-                      <ConnectCta redirectTo={null} />
-                    </div>
-                  </div>
-                )}
-              </section>
-            </div>
-          ) : (
-            <section className="border-[3px] border-foreground bg-card px-6 py-10 text-center shadow-[6px_6px_0_0_#09060d]">
-              <p className="font-display text-2xl uppercase text-muted-foreground">Inventory is empty</p>
-              <p className="mx-auto mt-3 max-w-xl text-sm text-muted-foreground">
-                No meme houses are published on mainnet yet. We are settling provenance and will open
-                inventory after launch.
-              </p>
+          <div className="space-y-12">
+            <section>
+              <WaitlistGate />
             </section>
-          )}
+
+            <section id="houses">
+              <h2 className="font-display text-stamp mb-2 text-2xl uppercase">
+                Houses <span className="text-cyan">roster</span>
+              </h2>
+              <p className="mb-5 text-sm text-muted-foreground">
+                Only attested houses are listed. Each card shows an on-chain content hash, the attest
+                transaction, and public evidence. This is curated lineage with receipts — not a legal
+                authorship certificate.
+              </p>
+              <HousesRoster canShowClaim={isConnected} />
+            </section>
+
+            <section id="shelf">
+              <h2 className="font-display text-stamp mb-4 text-2xl uppercase">
+                Your <span className="text-lime">shelf</span>
+              </h2>
+              {isConnected && address ? (
+                <OwnedRelics address={address} />
+              ) : (
+                <div className="border-[3px] border-foreground bg-background px-6 py-8 text-center shadow-[5px_5px_0_0_#ff4ecd]">
+                  <p className="font-display text-xl uppercase">Connect to see your shelf</p>
+                  <div className="mt-5 flex justify-center">
+                    <ConnectCta redirectTo={null} />
+                  </div>
+                </div>
+              )}
+            </section>
+          </div>
         </div>
       </main>
     </Wave0WaitlistProvider>
