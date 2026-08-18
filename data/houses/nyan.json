@@ -7,14 +7,20 @@
   "evidence": [
     {
       "url": "https://knowyourmeme.com/memes/nyan-cat",
-      "note": "KYM canonical timeline for Nyan Cat lineage.",
+      "note": "Canonical public timeline reference for Nyan Cat lineage and spread.",
       "date": "2011-04-05",
       "kind": "kym"
     },
     {
-      "url": "https://en.wikipedia.org/wiki/Nyan_Cat",
-      "note": "General background reference for origin timeline.",
-      "date": "2011-04-05",
+      "url": "https://web.archive.org/web/20111122214526/http://www.prguitarman.com/index.php?id=348",
+      "note": "Archived copy of the original Pop Tart Cat source post by prguitarman.",
+      "date": "2011-04-02",
+      "kind": "archive"
+    },
+    {
+      "url": "https://web.archive.org/web/20110418015809/http://www.nyan.cat/",
+      "note": "Early archived capture of the official NON-STOP NYAN CAT site.",
+      "date": "2011-04-18",
       "kind": "archive"
     }
   ],
