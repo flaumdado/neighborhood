@@ -1,0 +1,62 @@
+{
+  "network": "robinhood-mainnet",
+  "chainId": 4663,
+  "relicNft": "0xac744dac9530e86312304462906282c3ca87e8c6",
+  "deployer": "0x73760aB25a27Cc0dE5da2877bCDe19Ac2D8541AD",
+  "allowlist": [
+    "0x73760aB25a27Cc0dE5da2877bCDe19Ac2D8541AD"
+  ],
+  "mintOpenOnDeploy": false,
+  "houses": [
+    {
+      "id": "nyan",
+      "supplyCap": 80,
+      "maxPerWallet": 1,
+      "houseId": "0x1a66ec260e937d0c4edf109863611c08d311092d4ff44fc3eb2dea0eb5b4f0e5",
+      "keyed": true,
+      "mintOpen": false
+    },
+    {
+      "id": "doge",
+      "supplyCap": 80,
+      "maxPerWallet": 1,
+      "houseId": "0xf94adcdd39eb156b60766264ff00058b4ed540a41fcd1e3f0ef433285885f736",
+      "keyed": true,
+      "mintOpen": false
+    },
+    {
+      "id": "chad",
+      "supplyCap": 100,
+      "maxPerWallet": 1,
+      "houseId": "0x0195e0bb95e1962d7dd9134a4123b8bb073b3c26d7bec7a585f0f7f61c82f5af",
+      "keyed": true,
+      "mintOpen": false
+    },
+    {
+      "id": "wojak",
+      "supplyCap": 100,
+      "maxPerWallet": 1,
+      "houseId": "0x787e5e82f2b5d2fc01d3694bcd80dc13dbc005a6c59248523d3000d035fe71c4",
+      "keyed": true,
+      "mintOpen": false
+    },
+    {
+      "id": "pepe",
+      "supplyCap": 120,
+      "maxPerWallet": 1,
+      "houseId": "0x5d533775be30959f4e2d96c968120ecf6c1f1036d20bc316b593721385f1c1e3",
+      "keyed": true,
+      "mintOpen": false
+    },
+    {
+      "id": "gm",
+      "supplyCap": 150,
+      "maxPerWallet": 2,
+      "houseId": "0x71b78290913af2addd8fcbe5766de306af2c8afbc466ca891e207f73638c7270",
+      "keyed": true,
+      "mintOpen": false
+    }
+  ],
+  "explorer": "https://robinhoodchain.blockscout.com/address/0xac744dac9530e86312304462906282c3ca87e8c6",
+  "deployedAt": "2026-08-18T09:58:47.751Z"
+}
