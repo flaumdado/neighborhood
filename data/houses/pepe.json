@@ -2,21 +2,28 @@
   "id": "pepe",
   "mediaPath": "/memes/pepe-classic.png",
   "contentHash": "0xe81f65613fe033e2976961b22e06b2fd6180c7d3228ae62538ea702157a6e4f5",
-  "ronteStatus": "draft",
-  "attestedAt": null,
+  "ronteStatus": "attested",
+  "attestedAt": "2026-08-19T09:06:42.399Z",
   "evidence": [
     {
       "url": "https://knowyourmeme.com/memes/pepe-the-frog",
-      "note": "KYM lineage and spread chronology.",
+      "note": "Canonical public timeline for Pepe: 2005 Boy's Club origin and the 2015 mainstream breakout.",
       "date": "2015-01-01",
       "kind": "kym"
     },
     {
       "url": "https://en.wikipedia.org/wiki/Pepe_the_Frog",
-      "note": "Background reference for original comic context.",
+      "note": "Background reference for Matt Furie’s 2005 webcomic Boy's Club and the original Feels Good Man panel.",
       "date": "2005-01-01",
+      "kind": "archive"
+    },
+    {
+      "url": "https://web.archive.org/web/20190130192244/https://www.huffingtonpost.com/entry/matt-furie-pepe-frog-meme_us_57ed3a6fe4b0c2407cdc4298",
+      "note": "Archived interview tracing Pepe from Furie’s 2005 zine to 4chan circulation (~2008) and later meme fame.",
+      "date": "2016-09-30",
       "kind": "archive"
     }
   ],
-  "disclaimer": "Neighborhood attests curated lineage and evidence transparency, not legal authorship certainty."
+  "disclaimer": "Neighborhood attests curated lineage and evidence transparency, not legal authorship certainty.",
+  "attestTx": "0xcd2489808b6aee0708b2a7008dc424213162e08202a2f99dde5da086539df3de"
 }
